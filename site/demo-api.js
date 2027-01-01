@@ -16,7 +16,7 @@
   const STEP_MS = 450, TTL_S = 90;
   const sessions = [];   // newest first; lives only in this tab
 
-  // Same canonical form as missionlock_mcp/approvals.py.
+  // Same canonical form as cybermind_mcp/approvals.py.
   const sorted = v => v && typeof v === 'object' && !Array.isArray(v)
     ? Object.fromEntries(Object.keys(v).sort().map(k => [k, sorted(v[k])])) : v;
   async function fingerprint(action) {

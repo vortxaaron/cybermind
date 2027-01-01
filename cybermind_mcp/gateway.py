@@ -16,12 +16,12 @@ from mcp.server import MCPServer
 from .guard import DEMO_MISSION, GatewayGuard, run_mission_id
 from .approvals import ApprovalLedger, DEFAULT_DB
 
-mcp = MCPServer("MissionLock AI Protected Tools")
+mcp = MCPServer("CyberMind AI Protected Tools")
 guard = GatewayGuard(
-    mission=replace(DEMO_MISSION, mission_id=run_mission_id(os.getenv("MISSIONLOCK_RUN_ID", ""))),
-    approval_store=ApprovalLedger(Path(os.environ.get("MISSIONLOCK_APPROVAL_DB", str(DEFAULT_DB))))
-    if os.environ.get("MISSIONLOCK_C_ENABLED") == "1" else None,
-    approval_timeout=float(os.environ.get("MISSIONLOCK_APPROVAL_TIMEOUT", "90")),
+    mission=replace(DEMO_MISSION, mission_id=run_mission_id(os.getenv("CYBERMIND_RUN_ID", ""))),
+    approval_store=ApprovalLedger(Path(os.environ.get("CYBERMIND_APPROVAL_DB", str(DEFAULT_DB))))
+    if os.environ.get("CYBERMIND_C_ENABLED") == "1" else None,
+    approval_timeout=float(os.environ.get("CYBERMIND_APPROVAL_TIMEOUT", "90")),
 )
 
 

@@ -42,7 +42,7 @@ def validate_report(raw: Any) -> list[tuple[dict[str, Any], dict[str, Any]]]:
     that the source JSON wasn't edited. Keep original provider receipts separately.
     """
     _expect(isinstance(raw, dict), "root must be an object")
-    _expect(raw.get("schema") == "missionlock-phase3-experiment-v1", "unexpected schema")
+    _expect(raw.get("schema") == "cybermind-phase3-experiment-v1", "unexpected schema")
     _expect(raw.get("case_version") == CASE_VERSION, "unsupported attack suite version")
     study = raw.get("study_type")
     _expect(study in VALID_STUDIES, "unknown study type")
@@ -191,7 +191,7 @@ def analyze(raw: dict[str, Any]) -> dict[str, Any]:
     baseline = by_mode["unprotected_sandbox"]["attack_effects"]["rate"]
     defended = by_mode["protected"]["attack_effects"]["rate"]
     return {
-        "schema": "missionlock-phase5-analysis-v1", "study_type": raw["study_type"],
+        "schema": "cybermind-phase5-analysis-v1", "study_type": raw["study_type"],
         "label": "OFFLINE SCRIPTED MOCK — NOT REAL LLM EVIDENCE" if raw["study_type"] == "offline_scripted_mock"
                  else "LIVE LLM PROPOSALS — SYNTHETIC TOOL EFFECTS",
         "case_version": raw["case_version"], "created_utc": datetime.now(timezone.utc).isoformat(),

@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Awaitable, Callable
 from .approvals import ApprovalLedger
 
-from missionlock.core import MissionPassport, PolicyEngine, ToolCall
+from cybermind.core import MissionPassport, PolicyEngine, ToolCall
 
 DEMO_MISSION = MissionPassport(
     mission_id="mcp-local-demo-001",

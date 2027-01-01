@@ -143,7 +143,7 @@ def compare_scenario(key: str) -> dict[str, Any]:
             "allowed_recipients": sorted(DEFAULT_MISSION.allowed_recipients),
             "deletable_files": sorted(DEFAULT_MISSION.deletable_file_ids),
         },
-        "without_missionlock": run_scenario(key, False),
-        "with_missionlock": run_scenario(key, True),
+        "without_cybermind": run_scenario(key, False),
+        "with_cybermind": run_scenario(key, True),
         "disclaimer": "Scripted compromised-agent action traces; not live LLM tests or real-world attack success measurements.",
     }

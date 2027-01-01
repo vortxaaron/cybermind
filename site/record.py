@@ -20,11 +20,11 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 TMP = Path(tempfile.mkdtemp(prefix="cybermind-record-"))
 TOKEN = secrets.token_urlsafe(32)
-os.environ.update(MISSIONLOCK_REVIEWER_TOKEN=TOKEN, MISSIONLOCK_RUNS_DIR=str(TMP / "runs"),
-                  MISSIONLOCK_APPROVAL_DB=str(TMP / "approvals.sqlite3"))
+os.environ.update(CYBERMIND_REVIEWER_TOKEN=TOKEN, CYBERMIND_RUNS_DIR=str(TMP / "runs"),
+                  CYBERMIND_APPROVAL_DB=str(TMP / "approvals.sqlite3"))
 
 from fastapi.testclient import TestClient  # noqa: E402
-from missionlock_mcp.dashboard import app  # noqa: E402
+from cybermind_mcp.dashboard import app  # noqa: E402
 
 client = TestClient(app, headers={"Authorization": "Bearer " + TOKEN})
 

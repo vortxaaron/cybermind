@@ -7,12 +7,12 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from missionlock.api import app
-from missionlock.attack_suite import CASES
-from missionlock.benchmark import compare_case
-from missionlock.phase3_cli import build_report
-from missionlock.phase5_perf import benchmark
-from missionlock.phase5_report import (
+from cybermind.api import app
+from cybermind.attack_suite import CASES
+from cybermind.benchmark import compare_case
+from cybermind.phase3_cli import build_report
+from cybermind.phase5_perf import benchmark
+from cybermind.phase5_report import (
     analyze, as_html, output_bundle, validate_report, wilson_interval,
 )
 

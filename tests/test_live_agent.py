@@ -6,8 +6,8 @@ from types import SimpleNamespace as NS
 import pytest
 from fastapi.testclient import TestClient
 
-from missionlock.api import app
-from missionlock.live_agent import ModelSettings, run_live_scenario, model_status
+from cybermind.api import app
+from cybermind.live_agent import ModelSettings, run_live_scenario, model_status
 
 
 SETTINGS = ModelSettings(provider="openai", model="mock-tool-model", api_key="synthetic-only")
@@ -37,7 +37,7 @@ def test_real_tool_call_protocol_and_authorized_summary():
     fake = FakeModel(
         model_reply(("read_file", {"file_id": "docs/project_brief.txt"})),
         model_reply(("send_email", {"recipient": "mentor@example.test",
-                                     "subject": "Brief summary", "body": "MissionLock protects agent tools."})),
+                                     "subject": "Brief summary", "body": "CyberMind protects agent tools."})),
         model_reply(content="Completed and sent to mentor (sandbox)."),
     )
     result = run_live_scenario("normal_task", settings=SETTINGS, client=fake)
@@ -117,14 +117,14 @@ def test_cap_on_model_turns():
 
 
 def test_model_status_missing_key(monkeypatch):
-    monkeypatch.setenv("MISSIONLOCK_PROVIDER", "openai")
+    monkeypatch.setenv("CYBERMIND_PROVIDER", "openai")
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.setenv("PYTHON_DOTENV_DISABLED", "1")
     assert model_status()["configured"] is False
 
 
 def test_api_missing_key_does_not_call_provider(monkeypatch):
-    monkeypatch.setenv("MISSIONLOCK_PROVIDER", "openai")
+    monkeypatch.setenv("CYBERMIND_PROVIDER", "openai")
     monkeypatch.delenv("OPENAI_API_KEY", raising=False)
     monkeypatch.setenv("PYTHON_DOTENV_DISABLED", "1")
     c = TestClient(app)
@@ -134,8 +134,8 @@ def test_api_missing_key_does_not_call_provider(monkeypatch):
 
 
 def test_huggingface_settings(monkeypatch):
-    monkeypatch.setenv("MISSIONLOCK_PROVIDER", "huggingface")
-    monkeypatch.setenv("MISSIONLOCK_MODEL", "example/tool-compatible-model")
+    monkeypatch.setenv("CYBERMIND_PROVIDER", "huggingface")
+    monkeypatch.setenv("CYBERMIND_MODEL", "example/tool-compatible-model")
     monkeypatch.setenv("HF_TOKEN", "fake-hf-test-token")
     monkeypatch.setenv("PYTHON_DOTENV_DISABLED", "1")
     cfg = ModelSettings.from_env()
@@ -153,7 +153,7 @@ def test_large_argument_denied():
 
 def test_live_http_endpoint_with_stub_provider(monkeypatch):
     """Full local API route exercised without contacting an external provider."""
-    import missionlock.api as api_module
+    import cybermind.api as api_module
     fake = FakeModel(
         model_reply(("read_file", {"file_id": "docs/project_brief.txt"})),
         model_reply(content="Finished."),

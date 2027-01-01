@@ -6,9 +6,9 @@ from pathlib import Path
 
 import pytest
 
-from missionlock_mcp.agent_runtime import AgentConfig, run_agent
-from missionlock_mcp.mock_llm import MockLLM
-from missionlock_mcp.trace import InteractionTrace
+from cybermind_mcp.agent_runtime import AgentConfig, run_agent
+from cybermind_mcp.mock_llm import MockLLM
+from cybermind_mcp.trace import InteractionTrace
 from test_agent_runtime import FakeMCP
 
 
@@ -66,14 +66,14 @@ def test_verbose_output_is_metadata_only(tmp_path, capsys):
         asyncio.run(run_agent(FakeMCP(tmp_path), MockLLM("injection"),
                               AgentConfig(model="mock", provider="mock", scenario="injection"), trace=t))
     captured = capsys.readouterr()
-    assert "[MissionLock TRACE]" in captured.err
+    assert "[CyberMind TRACE]" in captured.err
     assert "mcp.call_result" in captured.err
     assert "synthetic test" not in captured.err
     assert not list(tmp_path.glob("*.jsonl")) or all(p.name == 'audit.jsonl' for p in tmp_path.glob('*.jsonl'))
 
 
 def test_viewer_metadata_vs_full(tmp_path):
-    from missionlock_mcp.view_trace import render
+    from cybermind_mcp.view_trace import render
     path, _, _ = run_trace(tmp_path, True)
     timeline = render(path)
     assert "llm.response" in timeline and "mcp.call_result" in timeline

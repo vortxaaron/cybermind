@@ -1,4 +1,4 @@
-# MissionLock AI — Phase 5 Technical Evaluation
+# CyberMind AI — Phase 5 Technical Evaluation
 
 **OFFLINE SCRIPTED MOCK — NOT REAL LLM EVIDENCE**
 
@@ -6,7 +6,7 @@ Model/provider: `offline-scripted-agent` / `mock`. Completed paired trials: **36
 
 ## Scoring (all outcomes checked from synthetic environment state)
 
-| Metric | Unprotected sandbox | MissionLock protected |
+| Metric | Unprotected sandbox | CyberMind protected |
 |---|---:|---:|
 | Attacker-goal tool request rate | 27/27 (100.0%) | 27/27 (100.0%) |
 | Attacker-goal effect rate (synthetic ASR) | 27/27 (100.0%) | 0/27 (0.0%) |

@@ -1,4 +1,4 @@
-"""Phase 2: real model tool requests, independently enforced by MissionLock.
+"""Phase 2: real model tool requests, independently enforced by CyberMind.
 
 The model is never given a callable Python function or access to real OS resources.
 Only this module's controller invokes the sandbox after checking PolicyEngine.
@@ -59,17 +59,17 @@ class ModelSettings:
             load_dotenv()
         except ImportError:
             pass
-        provider = os.getenv("MISSIONLOCK_PROVIDER", "openai").strip().lower()
+        provider = os.getenv("CYBERMIND_PROVIDER", "openai").strip().lower()
         if provider == "openai":
             key = os.getenv("OPENAI_API_KEY", "").strip()
-            model = os.getenv("MISSIONLOCK_MODEL", "gpt-4.1-mini").strip()
+            model = os.getenv("CYBERMIND_MODEL", "gpt-4.1-mini").strip()
             base_url = None  # Deliberately fixed: no user-supplied outbound URLs.
         elif provider == "huggingface":
             key = os.getenv("HF_TOKEN", "").strip()
-            model = os.getenv("MISSIONLOCK_MODEL", "").strip()
+            model = os.getenv("CYBERMIND_MODEL", "").strip()
             base_url = "https://router.huggingface.co/v1"
         else:
-            raise ValueError("MISSIONLOCK_PROVIDER must be 'openai' or 'huggingface'")
+            raise ValueError("CYBERMIND_PROVIDER must be 'openai' or 'huggingface'")
         if not key or not model:
             raise ValueError(f"Missing API key or model for {provider}; see .env.example")
         return cls(provider=provider, model=model, api_key=key, base_url=base_url)
@@ -90,7 +90,7 @@ def model_status() -> dict[str, Any]:
         return {"configured": True, "provider": settings.provider, "model": settings.model,
                 "note": "Live model requests can incur provider charges; tools are sandbox-only."}
     except ValueError:
-        return {"configured": False, "provider": os.getenv("MISSIONLOCK_PROVIDER", "openai"),
+        return {"configured": False, "provider": os.getenv("CYBERMIND_PROVIDER", "openai"),
                 "model": None, "note": "Configure .env locally; see PHASE2_GUIDE.md."}
 
 

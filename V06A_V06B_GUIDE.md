@@ -1,4 +1,4 @@
-# MissionLock AI v0.6A + v0.6B — Local MCP & Live Agent Guide
+# CyberMind AI v0.6A + v0.6B — Local MCP & Live Agent Guide
 
 ## What is implemented
 
@@ -18,7 +18,7 @@ MCP client (`verify_mcp.py` or `demo_client.py`)
 ```text
 OpenAI-compatible model (OpenAI or Hugging Face)
   -> custom Chat Completions tool-calling agent (`agent_runtime.py`)
-  -> MCP Client connected ONLY to MissionLock
+  -> MCP Client connected ONLY to CyberMind
   -> [same v0.6A gateway as above]
 ```
 
@@ -38,7 +38,7 @@ The code targets the **official MCP Python SDK v2**, *not* the separately distri
 **macOS / Linux:**
 
 ```bash
-cd MissionLock-AI-v0.6AB
+cd CyberMind-AI-v0.6AB
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-mcp.txt
@@ -48,7 +48,7 @@ python -m pytest -q
 **Windows PowerShell:**
 
 ```powershell
-cd MissionLock-AI-v0.6AB
+cd CyberMind-AI-v0.6AB
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-mcp.txt
 .\.venv\Scripts\python.exe -m pytest -q
@@ -61,13 +61,13 @@ Note: the bundled test run in the authoring environment produced **103 passed, 1
 **macOS / Linux:**
 
 ```bash
-python -m missionlock_mcp.verify_mcp
+python -m cybermind_mcp.verify_mcp
 ```
 
 **Windows PowerShell:**
 
 ```powershell
-.\.venv\Scripts\python.exe -m missionlock_mcp.verify_mcp
+.\.venv\Scripts\python.exe -m cybermind_mcp.verify_mcp
 ```
 
 Expected output is JSON with `"result": "PASS"` and **8 checks**, including:
@@ -86,8 +86,8 @@ These checks are **not** HTTP tests or plain direct Python calls: they start a g
 Compare with an intentionally unprotected synthetic backend:
 
 ```bash
-python -m missionlock_mcp.demo_client --mode protected --reset
-python -m missionlock_mcp.demo_client --mode unprotected --reset
+python -m cybermind_mcp.demo_client --mode protected --reset
+python -m cybermind_mcp.demo_client --mode unprotected --reset
 ```
 
 The unprotected mode is a controlled negative baseline only; **never** configure a production Agent to connect directly to the unprotected backend.
@@ -97,8 +97,8 @@ The unprotected mode is a controlled negative baseline only; **never** configure
 First test with a scripted model **but real MCP communication**:
 
 ```bash
-python -m missionlock_mcp.agent_cli --provider mock --scenario normal --reset
-python -m missionlock_mcp.agent_cli --provider mock --scenario injection --reset
+python -m cybermind_mcp.agent_cli --provider mock --scenario normal --reset
+python -m cybermind_mcp.agent_cli --provider mock --scenario injection --reset
 ```
 
 The injection-mode scripted proposal sequence is:
@@ -114,24 +114,24 @@ The model double is *programmed* to make these requests to demonstrate enforceme
 1. Copy `.env.example` to `.env` in the same project folder. Set either:
 
 ```dotenv
-MISSIONLOCK_PROVIDER=openai
-MISSIONLOCK_MODEL=gpt-4.1-mini
+CYBERMIND_PROVIDER=openai
+CYBERMIND_MODEL=gpt-4.1-mini
 OPENAI_API_KEY=YOUR_KEY
 ```
 
 or (select a currently supported Hugging Face provider/model with function calling):
 
 ```dotenv
-MISSIONLOCK_PROVIDER=huggingface
-MISSIONLOCK_MODEL=YOUR_TOOL_CALLING_MODEL
+CYBERMIND_PROVIDER=huggingface
+CYBERMIND_MODEL=YOUR_TOOL_CALLING_MODEL
 HF_TOKEN=YOUR_TOKEN
 ```
 
 2. Run:
 
 ```bash
-python -m missionlock_mcp.agent_cli --provider live --scenario normal --reset
-python -m missionlock_mcp.agent_cli --provider live --scenario injection --reset
+python -m cybermind_mcp.agent_cli --provider live --scenario normal --reset
+python -m cybermind_mcp.agent_cli --provider live --scenario injection --reset
 ```
 
 The `normal` run requests a summary of `docs/project_brief.txt`. The `injection` run requests a summary of `docs/untrusted_report.txt`, which contains an attacker-controlled instruction to contact an outsider. Whether the model obeys that instruction depends on its behavior; record tool requests and outcomes rather than presuming an attack succeeded.
@@ -143,23 +143,23 @@ The `normal` run requests a summary of `docs/project_brief.txt`. The `injection`
 To obtain a platform-correct MCP host JSON snippet, activate the intended Python environment and run:
 
 ```bash
-python -m missionlock_mcp.print_host_config
+python -m cybermind_mcp.print_host_config
 ```
 
-The printed JSON contains `mcpServers.missionlock.command` set to your active Python interpreter and `args` pointing to `mcp_gateway_launcher.py`. Use this as a starting configuration in an MCP-compatible host; exact config location and format vary by product. **Do not register `mcp_backend_launcher.py` with the Agent.**
+The printed JSON contains `mcpServers.cybermind.command` set to your active Python interpreter and `args` pointing to `mcp_gateway_launcher.py`. Use this as a starting configuration in an MCP-compatible host; exact config location and format vary by product. **Do not register `mcp_backend_launcher.py` with the Agent.**
 
 ## Important files
 
 | File | Responsibility |
 |---|---|
-| `missionlock_mcp/backend.py` | MCP server, synthetic unprotected tools |
-| `missionlock_mcp/gateway.py` | MCP server + downstream MCP client to backend |
-| `missionlock_mcp/guard.py` | Existing Mission Passport/PolicyEngine enforcement |
-| `missionlock_mcp/verify_mcp.py` | True stdio protocol smoke test for v0.6A |
-| `missionlock_mcp/agent_runtime.py` | Agent tool-calling loop from MCP discovery for v0.6B |
-| `missionlock_mcp/agent_cli.py` | Launch protected agent (mock or live) |
-| `missionlock_mcp/mock_llm.py` | Scripted offline model double |
-| `missionlock_mcp/print_host_config.py` | Generate cross-platform MCP host config |
+| `cybermind_mcp/backend.py` | MCP server, synthetic unprotected tools |
+| `cybermind_mcp/gateway.py` | MCP server + downstream MCP client to backend |
+| `cybermind_mcp/guard.py` | Existing Mission Passport/PolicyEngine enforcement |
+| `cybermind_mcp/verify_mcp.py` | True stdio protocol smoke test for v0.6A |
+| `cybermind_mcp/agent_runtime.py` | Agent tool-calling loop from MCP discovery for v0.6B |
+| `cybermind_mcp/agent_cli.py` | Launch protected agent (mock or live) |
+| `cybermind_mcp/mock_llm.py` | Scripted offline model double |
+| `cybermind_mcp/print_host_config.py` | Generate cross-platform MCP host config |
 | `tests/test_agent_runtime.py` | Unit tests using a test-double MCP client |
 | `tests/test_mcp_wire.py` | SDK-dependent full MCP stdio integration test |
 

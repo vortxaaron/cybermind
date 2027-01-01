@@ -22,14 +22,14 @@ from pydantic import BaseModel, Field
 
 from .approvals import ApprovalLedger, DEFAULT_DB
 from .guard import run_mission_id
-from missionlock.attack_suite import CASES, CASES_BY_KEY
-from missionlock.live_agent import ModelSettings
-from missionlock.benchmark import compare_case, summarize_runs
+from cybermind.attack_suite import CASES, CASES_BY_KEY
+from cybermind.live_agent import ModelSettings
+from cybermind.benchmark import compare_case, summarize_runs
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA_DIR = Path(os.getenv("MISSIONLOCK_RUNS_DIR", str(ROOT / "mcp_demo_data" / "runs")))
+DATA_DIR = Path(os.getenv("CYBERMIND_RUNS_DIR", str(ROOT / "mcp_demo_data" / "runs")))
 DATA_DIR.mkdir(parents=True, exist_ok=True)
-DB_FILE = Path(os.getenv("MISSIONLOCK_APPROVAL_DB", str(DEFAULT_DB)))
+DB_FILE = Path(os.getenv("CYBERMIND_APPROVAL_DB", str(DEFAULT_DB)))
 ledger = ApprovalLedger(DB_FILE)
 app = FastAPI(title="CyberMind MCP Reviewer Dashboard", version="0.6C-demo", docs_url=None, redoc_url=None)
 workers: dict[str, subprocess.Popen] = {}
@@ -37,7 +37,7 @@ workers_lock = Lock()
 
 
 def reviewer(request: Request, authorization: str | None = Header(default=None)):
-    secret = os.getenv("MISSIONLOCK_REVIEWER_TOKEN", "")
+    secret = os.getenv("CYBERMIND_REVIEWER_TOKEN", "")
     if len(secret) < 24 or not secrets.compare_digest(authorization or "", "Bearer " + secret):
         raise HTTPException(status_code=401, detail="Reviewer token required")
     origin = request.headers.get("origin")
@@ -116,16 +116,16 @@ def start(req: StartRequest):
         # Minimal child environment: protect unrelated host/cloud credentials.
         allowed_env = {"PATH", "HOME", "USER", "USERNAME", "LANG", "LC_ALL", "SYSTEMROOT",
                        "WINDIR", "PATHEXT", "TEMP", "TMP", "TMPDIR", "APPDATA", "LOCALAPPDATA",
-                       "VIRTUAL_ENV", "OPENAI_API_KEY", "HF_TOKEN", "MISSIONLOCK_MODEL",
-                       "MISSIONLOCK_PROVIDER", "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE"}
+                       "VIRTUAL_ENV", "OPENAI_API_KEY", "HF_TOKEN", "CYBERMIND_MODEL",
+                       "CYBERMIND_PROVIDER", "SSL_CERT_FILE", "REQUESTS_CA_BUNDLE"}
         env = {k: v for k, v in os.environ.items() if k in allowed_env}
         # Independent reviewer token, backend credential, demo secret, and other
         # host/cloud credentials are NEVER passed to this Agent subprocess.
-        env["MISSIONLOCK_C_ENABLED"] = "1"
-        env["MISSIONLOCK_APPROVAL_DB"] = str(DB_FILE)
-        env["MISSIONLOCK_APPROVAL_TIMEOUT"] = "90"
-        env["MISSIONLOCK_RUN_ID"] = run_id
-        cmd = [sys.executable, "-m", "missionlock_mcp.agent_cli", "--provider", req.provider,
+        env["CYBERMIND_C_ENABLED"] = "1"
+        env["CYBERMIND_APPROVAL_DB"] = str(DB_FILE)
+        env["CYBERMIND_APPROVAL_TIMEOUT"] = "90"
+        env["CYBERMIND_RUN_ID"] = run_id
+        cmd = [sys.executable, "-m", "cybermind_mcp.agent_cli", "--provider", req.provider,
                "--scenario", req.scenario, "--trace-file", str(trace)]
         if req.provider == "live":
             cmd.append("--verbose")

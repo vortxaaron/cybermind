@@ -1,8 +1,8 @@
 import asyncio
 from pathlib import Path
 
-from missionlock_mcp.guard import GatewayGuard
-from missionlock_mcp.mock_store import execute, reset
+from cybermind_mcp.guard import GatewayGuard
+from cybermind_mcp.mock_store import execute, reset
 
 
 def test_authorized_read_forwards(tmp_path):

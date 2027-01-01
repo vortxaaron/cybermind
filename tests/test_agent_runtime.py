@@ -3,10 +3,10 @@ import json
 from pathlib import Path
 from types import SimpleNamespace as NS
 
-from missionlock_mcp.agent_runtime import (AgentConfig, parse_arguments, run_agent, structured_result, tool_specs)
-from missionlock_mcp.guard import GatewayGuard
-from missionlock_mcp.mock_llm import MockLLM
-from missionlock_mcp.mock_store import execute, reset
+from cybermind_mcp.agent_runtime import (AgentConfig, parse_arguments, run_agent, structured_result, tool_specs)
+from cybermind_mcp.guard import GatewayGuard
+from cybermind_mcp.mock_llm import MockLLM
+from cybermind_mcp.mock_store import execute, reset
 
 
 class FakeMCP:
@@ -90,8 +90,8 @@ def test_rejects_invalid_mcp_schema():
 
 def test_openai_review_for_both_scenarios(tmp_path, monkeypatch):
     from dataclasses import replace
-    from missionlock_mcp import dashboard
-    from missionlock_mcp.guard import run_mission_id
+    from cybermind_mcp import dashboard
+    from cybermind_mcp.guard import run_mission_id
 
     async def exercise(scenario, approve):
         mcp = FakeMCP(tmp_path)
@@ -131,7 +131,7 @@ def test_openai_review_for_both_scenarios(tmp_path, monkeypatch):
 
 
 def test_text_question_cannot_trigger_approval(tmp_path):
-    from missionlock_mcp.dashboard import review_status
+    from cybermind_mcp.dashboard import review_status
 
     mcp = FakeMCP(tmp_path)
     model = MockLLM("injection")

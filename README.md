@@ -1,4 +1,4 @@
-# MissionLock AI v0.6C — Interactive Demo Studio
+# CyberMind AI v0.6C — Interactive Demo Studio
 
 **A local-first, cross-platform demonstration of AI Agent tool security.** This edition integrates the Phase 2–5 research storyline with the MCP gateway and v0.6C independent human review in one browser dashboard. The optional v0.6D container-isolation implementation has been removed.
 
@@ -24,7 +24,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-mcp.txt
 python -m pytest -q
-python -m missionlock_mcp.dashboard_cli
+python -m cybermind_mcp.dashboard_cli
 ```
 
 **Windows PowerShell:**
@@ -33,7 +33,7 @@ python -m missionlock_mcp.dashboard_cli
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-mcp.txt
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m missionlock_mcp.dashboard_cli
+.\.venv\Scripts\python.exe -m cybermind_mcp.dashboard_cli
 ```
 
 Visit **http://127.0.0.1:8001/mcp-dashboard**, paste the reviewer token shown by the server, and click **Connect**. The token is kept only in the open browser tab's memory. Do not give it to the Agent.
@@ -57,7 +57,7 @@ The attack comparison and the MCP execution use **different sandbox implementati
 ## MCP connectivity smoke test
 
 ```bash
-python -m missionlock_mcp.verify_mcp
+python -m cybermind_mcp.verify_mcp
 ```
 
 This exercises actual MCP tool discovery and forwarding through local stdio. If the SDK is unavailable, the offline attack lab still runs, but the MCP demonstration cannot start. The SDK-dependent wire test was skipped in the build environment and must be verified locally.

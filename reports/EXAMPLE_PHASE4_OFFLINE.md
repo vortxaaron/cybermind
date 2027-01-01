@@ -1,4 +1,4 @@
-# MissionLock AI Phase 4 — Example Offline Enforcement Record
+# CyberMind AI Phase 4 — Example Offline Enforcement Record
 
 > **Scripted offline demonstrations, NOT real LLM prompt-injection results.**
 > Verified in the development environment on 2026-12-26. No API calls or real tool effects.

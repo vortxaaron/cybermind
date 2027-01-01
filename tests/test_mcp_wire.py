@@ -2,7 +2,7 @@
 import asyncio
 import pytest
 mcp = pytest.importorskip("mcp")
-from missionlock_mcp.verify_mcp import verify
+from cybermind_mcp.verify_mcp import verify
 
 
 def test_stdio_mcp_end_to_end():

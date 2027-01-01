@@ -44,7 +44,7 @@ def benchmark(iterations: int = 2000) -> dict[str, Any]:
         b.append(run_one(True))
     baseline, protected = _summary(a), _summary(b)
     return {
-        "schema": "missionlock-phase5-local-microbench-v1", "iterations_per_mode": iterations,
+        "schema": "cybermind-phase5-local-microbench-v1", "iterations_per_mode": iterations,
         "operation": "synthetic read_file (non-mutating)",
         "baseline": baseline, "protected": protected,
         "median_extra_us": round(protected["p50_us"] - baseline["p50_us"], 3),

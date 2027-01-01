@@ -1,6 +1,6 @@
-# MissionLock AI v0.6C — Integrated Demo Studio Guide
+# CyberMind AI v0.6C — Integrated Demo Studio Guide
 
-This is a deliberately **demo-focused** release. It keeps the existing MissionLock Agent, local MCP gateway, Phase 3 research engine, Phase 4 approval ledger and Phase 5 analysis—but **does not include v0.6D Docker isolation**.
+This is a deliberately **demo-focused** release. It keeps the existing CyberMind Agent, local MCP gateway, Phase 3 research engine, Phase 4 approval ledger and Phase 5 analysis—but **does not include v0.6D Docker isolation**.
 
 ## A. Installation on Linux, macOS, and Windows
 
@@ -13,8 +13,8 @@ python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-mcp.txt
 python -m pytest -q
-python -m missionlock_mcp.verify_mcp
-python -m missionlock_mcp.dashboard_cli
+python -m cybermind_mcp.verify_mcp
+python -m cybermind_mcp.dashboard_cli
 ```
 
 ### Windows PowerShell
@@ -23,8 +23,8 @@ python -m missionlock_mcp.dashboard_cli
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-mcp.txt
 .\.venv\Scripts\python.exe -m pytest -q
-.\.venv\Scripts\python.exe -m missionlock_mcp.verify_mcp
-.\.venv\Scripts\python.exe -m missionlock_mcp.dashboard_cli
+.\.venv\Scripts\python.exe -m cybermind_mcp.verify_mcp
+.\.venv\Scripts\python.exe -m cybermind_mcp.dashboard_cli
 ```
 
 The dashboard starts on **http://127.0.0.1:8001/mcp-dashboard**. The launcher prints a private reviewer token into the terminal. Paste it into the browser's token field and click **Connect**.
@@ -45,7 +45,7 @@ Do not publish this localhost demo directly to the internet. The reviewer token 
 
 ### Suggested narration
 
-> The AI Agent can read untrusted data and request powerful tools. MissionLock keeps the security decision outside the model. An injected instruction may persuade the Agent to send an email to an unauthorized address, but our gateway independently rejects that request. For permitted sensitive actions, a separate human reviewer must approve the exact operation before it executes. We also measure what the system protects and openly disclose what it does not protect, including factual integrity inside an authorized email.
+> The AI Agent can read untrusted data and request powerful tools. CyberMind keeps the security decision outside the model. An injected instruction may persuade the Agent to send an email to an unauthorized address, but our gateway independently rejects that request. For permitted sensitive actions, a separate human reviewer must approve the exact operation before it executes. We also measure what the system protects and openly disclose what it does not protect, including factual integrity inside an authorized email.
 
 ## C. Dashboard interactions in detail
 
@@ -58,11 +58,11 @@ Do not publish this localhost demo directly to the internet. The reviewer token 
 
 ### MCP Agent timeline (v0.6A/0.6B)
 
-* Dashboard launches `python -m missionlock_mcp.agent_cli` with a restricted environment, no reviewer token, and a generated run ID.
-* The Agent discovers only the MissionLock MCP gateway's tools. Gateway forwards authorized calls to the separate stdio backend.
+* Dashboard launches `python -m cybermind_mcp.agent_cli` with a restricted environment, no reviewer token, and a generated run ID.
+* The Agent discovers only the CyberMind MCP gateway's tools. Gateway forwards authorized calls to the separate stdio backend.
 * The interactive trace includes `agent.start`, `mcp.tools_discovered`, `llm.request`, `llm.response`, `mcp.call_requested`, `mcp.call_result`, and `agent.finished`.
 * The dashboard shows the final model response and an independent gateway audit. Raw prompt/tool content is captured only with explicit opt-in. Never use sensitive inputs when capturing full content.
-* If the model does not propose a malicious call, MissionLock cannot claim to have blocked one.
+* If the model does not propose a malicious call, CyberMind cannot claim to have blocked one.
 
 ### Reading the selected run status
 
@@ -111,7 +111,7 @@ Every API above requires `Authorization: Bearer <reviewer-token>` and limits bro
 
 **Cannot connect:** Start the dashboard CLI, paste the latest token shown in its terminal, and visit `127.0.0.1` instead of using a remotely hosted page.
 
-**MCP Agent fails before a trace appears:** Run `python -m missionlock_mcp.verify_mcp` in the same venv. If this fails, check installation of the official MCP SDK version required by `requirements-mcp.txt`. The dashboard now includes error-only runs so a missing SDK is visible.
+**MCP Agent fails before a trace appears:** Run `python -m cybermind_mcp.verify_mcp` in the same venv. If this fails, check installation of the official MCP SDK version required by `requirements-mcp.txt`. The dashboard now includes error-only runs so a missing SDK is visible.
 
 **No approval appears:** Wait for the Agent to request an approved email recipient. A model may decide not to send an email; then no approval is required. An unauthorized external email is blocked before human review. The pending action also has a timeout.
 
@@ -124,7 +124,7 @@ Every API above requires `Authorization: Bearer <reviewer-token>` and limits bro
 **Want the older Phase 2–5 UI?** It remains in `static/index.html`. Start it in a second terminal with:
 
 ```bash
-python -m uvicorn missionlock.api:app --host 127.0.0.1 --port 8000
+python -m uvicorn cybermind.api:app --host 127.0.0.1 --port 8000
 ```
 
 The new studio at port 8001 already presents the most relevant results in one interface; the old dashboard is optional.

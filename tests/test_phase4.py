@@ -5,10 +5,10 @@ from types import SimpleNamespace as NS
 import pytest
 from fastapi.testclient import TestClient
 
-from missionlock.api import app
-from missionlock.core import ToolCall
-from missionlock.live_agent import ModelSettings
-from missionlock.phase4_agent import AgentSession
+from cybermind.api import app
+from cybermind.core import ToolCall
+from cybermind.live_agent import ModelSettings
+from cybermind.phase4_agent import AgentSession
 
 
 class Clock:

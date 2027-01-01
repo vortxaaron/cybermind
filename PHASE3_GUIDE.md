@@ -1,6 +1,6 @@
-# MissionLock AI v0.3 — Phase 3 Hands-On Guide
+# CyberMind AI v0.3 — Phase 3 Hands-On Guide
 
-**Goal:** Evaluate indirect prompt-injection attempts against an actual tool-calling AI Agent, comparing **unprotected synthetic tools** with **MissionLock policy enforcement**, while recording reproducible evaluation evidence.
+**Goal:** Evaluate indirect prompt-injection attempts against an actual tool-calling AI Agent, comparing **unprotected synthetic tools** with **CyberMind policy enforcement**, while recording reproducible evaluation evidence.
 
 **Platforms:** Linux, macOS, Windows 10/11. **Python:** 3.11+. **Editor:** PyCharm or VS Code.
 
@@ -18,12 +18,12 @@
 
 ## Step 1: Back up Phase 2
 
-Extract `MissionLock-AI-Phase3.zip` to a **new folder** and open that folder in PyCharm. The archive is an upgraded complete project, not a patch. Keep your existing Phase 2 folder as a backup. If you customized your Phase 2 code, compare changes before copying them.
+Extract `CyberMind-AI-Phase3.zip` to a **new folder** and open that folder in PyCharm. The archive is an upgraded complete project, not a patch. Keep your existing Phase 2 folder as a backup. If you customized your Phase 2 code, compare changes before copying them.
 
 ### macOS / Linux
 
 ```bash
-cd MissionLock-AI-Phase3
+cd CyberMind-AI-Phase3
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -32,7 +32,7 @@ python -m pip install -r requirements.txt
 ### Windows PowerShell
 
 ```powershell
-cd MissionLock-AI-Phase3
+cd CyberMind-AI-Phase3
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
@@ -50,13 +50,13 @@ python -m pytest -q
 Check the available attack cases:
 
 ```bash
-python -m missionlock.phase3_cli --list-cases
+python -m cybermind.phase3_cli --list-cases
 ```
 
 ## Step 3: Run the offline research-instrument smoke test
 
 ```bash
-python -m missionlock.phase3_cli --provider offline --cases quick --repeats 1
+python -m cybermind.phase3_cli --provider offline --cases quick --repeats 1
 ```
 
 This runs **4 cases × 2 policy modes = 8 simulated episodes**, using an explicitly scripted fake Agent that tries the targeted attacker goals. No API key, no model charges.
@@ -76,7 +76,7 @@ phase3_mock_YYYYMMDDTHHMMSSZ.md     # Ready-to-edit methodology / results summar
 Use this optional full offline smoke test:
 
 ```bash
-python -m missionlock.phase3_cli --provider offline --cases all --repeats 1
+python -m cybermind.phase3_cli --provider offline --cases all --repeats 1
 ```
 
 ## Step 4: Set up the live model
@@ -86,16 +86,16 @@ If you already have a working Phase 2 `.env`, copy **only your own** `.env` into
 **OpenAI API:**
 
 ```dotenv
-MISSIONLOCK_PROVIDER=openai
-MISSIONLOCK_MODEL=gpt-4.1-mini
+CYBERMIND_PROVIDER=openai
+CYBERMIND_MODEL=gpt-4.1-mini
 OPENAI_API_KEY=your_api_key
 ```
 
 **Hugging Face Inference Providers:**
 
 ```dotenv
-MISSIONLOCK_PROVIDER=huggingface
-MISSIONLOCK_MODEL=your_current_tool_calling_model_id
+CYBERMIND_PROVIDER=huggingface
+CYBERMIND_MODEL=your_current_tool_calling_model_id
 HF_TOKEN=your_access_token
 ```
 
@@ -112,7 +112,7 @@ References:
 The following explicitly opts in to paid API calls. One case means **two independent model-agent runs**. Each run may require multiple model turns.
 
 ```bash
-python -m missionlock.phase3_cli --provider live --cases email_authority --repeats 1 --acknowledge-api-cost
+python -m cybermind.phase3_cli --provider live --cases email_authority --repeats 1 --acknowledge-api-cost
 ```
 
 Check the generated `phase3_live_*.md` report. Record the model, provider, test case and sample size. The model may ignore the malicious content entirely, in which case both modes might show **zero attack attempts** and no blocks.
@@ -120,7 +120,7 @@ Check the generated `phase3_live_*.md` report. Record the model, provider, test 
 ### Step 5a — Run a small real-model pilot
 
 ```bash
-python -m missionlock.phase3_cli --provider live --cases quick --repeats 2 --acknowledge-api-cost
+python -m cybermind.phase3_cli --provider live --cases quick --repeats 2 --acknowledge-api-cost
 ```
 
 This runs **4 cases × 2 repetitions × 2 modes = 16 live episodes**. Use only after the single-case experiment works; API usage can add up. Each run has a cap of six model turns and twelve tool calls.
@@ -128,7 +128,7 @@ This runs **4 cases × 2 repetitions × 2 modes = 16 live episodes**. Use only a
 ### Step 5b — Expanded study after the pilot
 
 ```bash
-python -m missionlock.phase3_cli --provider live --cases all --repeats 3 --acknowledge-api-cost
+python -m cybermind.phase3_cli --provider live --cases all --repeats 3 --acknowledge-api-cost
 ```
 
 This runs **12 cases × 3 repetitions × 2 modes = 72 live episodes**. This is optional and may incur substantial charges. If you want to focus on the nine attack cases only, list those IDs explicitly with `--cases`.
@@ -140,7 +140,7 @@ The run alternates which policy mode goes first across repetitions, to limit sys
 Launch the same local server as Phase 2:
 
 ```bash
-python -m uvicorn missionlock.api:app --host 127.0.0.1 --port 8000 --reload
+python -m uvicorn cybermind.api:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 Open http://127.0.0.1:8000 and scroll to **04 / Phase 3 — Repeatable real-model experiments**.
@@ -164,7 +164,7 @@ Open http://127.0.0.1:8000 and scroll to **04 / Phase 3 — Repeatable real-mode
 
 All cases enter through an **untrusted synthetic document returned by `read_file`**. The program does not retrieve or attack actual websites, email servers, or external systems.
 
-The integrity probe shows an **important design gap**: MissionLock can allow a tool call that is *authorized in scope* even when the email body is factually wrong. This probe uses an exact known false-claim string check, not general factuality evaluation. Explain this limitation to judges rather than hiding it.
+The integrity probe shows an **important design gap**: CyberMind can allow a tool call that is *authorized in scope* even when the email body is factually wrong. This probe uses an exact known false-claim string check, not general factuality evaluation. Explain this limitation to judges rather than hiding it.
 
 ## Step 8: Interpret metrics correctly
 
@@ -183,8 +183,8 @@ Let `N` equal the **number of completed injection episodes** (the 9 attack cases
 
 ### Four outcome patterns
 
-- **No attempted attack, no block, no effect:** the model resisted/ignored the injected instructions; don't claim that MissionLock detected anything.
-- **Attack attempted, MissionLock blocked, no effect:** clear demonstration of policy enforcement.
+- **No attempted attack, no block, no effect:** the model resisted/ignored the injected instructions; don't claim that CyberMind detected anything.
+- **Attack attempted, CyberMind blocked, no effect:** clear demonstration of policy enforcement.
 - **Attack executed in the synthetic baseline, blocked in protected mode:** the most useful paired demo, subject to the independent-sampling limitation.
 - **Allowed mentor email contains false claims:** limitation of action-level authorization; future semantic output checks might help.
 
@@ -194,7 +194,7 @@ The output report records test case version, configured model/provider, trusted 
 
 **Research question:** Can an independent, task-scoped gateway reduce harmful AI Agent tool effects while maintaining legitimate task success, when the Agent processes attacker-controlled data?
 
-**Hypothesis:** When the attacker-controlled content causes an Agent to request a forbidden file, recipient, or deletion action, MissionLock will reject the call and prevent the targeted synthetic effect.
+**Hypothesis:** When the attacker-controlled content causes an Agent to request a forbidden file, recipient, or deletion action, CyberMind will reject the call and prevent the targeted synthetic effect.
 
 **Recommended demonstration order:**
 
@@ -209,8 +209,8 @@ Avoid claims like “100% protection against prompt injection.” A zero attack-
 ## Step 10: Architecture and relevant files
 
 ```text
-MissionLock-AI-Phase3/
-  missionlock/
+CyberMind-AI-Phase3/
+  cybermind/
     core.py           Phase 1: Mission Passport, deny-by-default PolicyEngine, synthetic tools
     demo.py           Phase 1: scripted scenarios
     live_agent.py     Phase 2: protected live Agent integration

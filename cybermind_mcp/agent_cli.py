@@ -1,4 +1,4 @@
-"""v0.6B real-model agent connecting exclusively to the MissionLock MCP gateway."""
+"""v0.6B real-model agent connecting exclusively to the CyberMind MCP gateway."""
 from __future__ import annotations
 import argparse
 import asyncio
@@ -23,15 +23,15 @@ async def run(provider: str, scenario: str, *, trace_file: Path | None = None,
     # v2 MCP stdio launches get a minimal environment; explicitly forward only
     # gateway settings, never reviewer credentials or model provider keys.
     gateway_vars = {k: v for k, v in os.environ.items() if k in {
-        "MISSIONLOCK_C_ENABLED", "MISSIONLOCK_APPROVAL_DB", "MISSIONLOCK_APPROVAL_TIMEOUT",
-        "MISSIONLOCK_RUN_ID"}}
+        "CYBERMIND_C_ENABLED", "CYBERMIND_APPROVAL_DB", "CYBERMIND_APPROVAL_TIMEOUT",
+        "CYBERMIND_RUN_ID"}}
     params = StdioServerParameters(
         command=sys.executable, args=[str(launcher)], env=gateway_vars)
     if provider == "mock":
         client = MockLLM(scenario)
         config = AgentConfig(model="scripted-mock-no-api-key", provider="mock", scenario=scenario)
     else:
-        from missionlock.live_agent import ModelSettings, make_model_client
+        from cybermind.live_agent import ModelSettings, make_model_client
         settings = ModelSettings.from_env()
         if provider != "live":
             raise ValueError("provider must be mock or live")
@@ -51,7 +51,7 @@ async def run(provider: str, scenario: str, *, trace_file: Path | None = None,
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="AI Agent → MissionLock MCP Gateway → synthetic tools")
+    parser = argparse.ArgumentParser(description="AI Agent → CyberMind MCP Gateway → synthetic tools")
     parser.add_argument("--provider", choices=["mock", "live"], default="mock")
     parser.add_argument("--scenario", choices=["normal", "injection"], default="injection")
     parser.add_argument("--reset", action="store_true", help="Reset fake outbox and fake deletions")

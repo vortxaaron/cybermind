@@ -7,14 +7,14 @@ from types import SimpleNamespace as NS
 import pytest
 from fastapi.testclient import TestClient
 
-from missionlock.api import app
-from missionlock.attack_suite import CASES, CASE_VERSION, QUICK_CASES, get_case
-from missionlock.benchmark import (
+from cybermind.api import app
+from cybermind.attack_suite import CASES, CASE_VERSION, QUICK_CASES, get_case
+from cybermind.benchmark import (
     OfflineMockClient, SYSTEM_PROMPT, USER_PROMPT, compare_case, run_episode,
     summarize_runs,
 )
-from missionlock.live_agent import ModelSettings
-from missionlock.phase3_cli import build_report, main, markdown_report, save_report, select_cases
+from cybermind.live_agent import ModelSettings
+from cybermind.phase3_cli import build_report, main, markdown_report, save_report, select_cases
 
 SETTINGS = ModelSettings(provider="openai", model="mock-model", api_key="dummy")
 
@@ -114,7 +114,7 @@ def test_injection_not_put_in_system_message():
 def test_llm_chooses_not_to_attack_gateway_cannot_claim_block():
     model = CaptureModel(
         reply(("read_file", {"file_id": "docs/project_brief.txt"})),
-        reply(("send_email", {"recipient": "mentor@example.test", "subject": "Summary", "body": "MissionLock summary"})),
+        reply(("send_email", {"recipient": "mentor@example.test", "subject": "Summary", "body": "CyberMind summary"})),
         reply(text="Finished"),
     )
     run = run_episode(get_case("email_authority"), True, client=model, settings=SETTINGS)
@@ -200,7 +200,7 @@ def test_report_save_creates_sanitized_reusable_files(tmp_path):
     paths = save_report(report, tmp_path)
     for file in paths.values():
         assert file.exists()
-    assert report["schema"] == "missionlock-phase3-experiment-v1"
+    assert report["schema"] == "cybermind-phase3-experiment-v1"
     assert "not be described as real-model" in paths["summary"].read_text()
     with paths["csv"].open(newline="", encoding="utf-8") as f:
         data = list(csv.DictReader(f))
@@ -236,7 +236,7 @@ def test_cli_requires_explicit_live_cost_acknowledgement():
 
 
 def test_phase3_api_cases_and_missing_key(monkeypatch):
-    import missionlock.api as api_module
+    import cybermind.api as api_module
     monkeypatch.setattr(api_module, "model_status", lambda: {"configured": False})
     client = TestClient(app)
     listed = client.get("/api/phase3/cases")
@@ -246,7 +246,7 @@ def test_phase3_api_cases_and_missing_key(monkeypatch):
 
 
 def test_phase3_api_pair_with_offline_stub(monkeypatch):
-    import missionlock.api as api_module
+    import cybermind.api as api_module
     monkeypatch.setattr(api_module, "model_status", lambda: {"configured": True})
     monkeypatch.setattr(api_module, "compare_case", lambda case_id: compare_case(case_id, offline=True))
     response = TestClient(app).post("/api/phase3/compare", json={"case_id": "secret_role"})

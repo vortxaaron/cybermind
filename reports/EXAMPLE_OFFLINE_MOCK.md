@@ -1,11 +1,11 @@
-# MissionLock AI — Phase 3 Experiment Summary
+# CyberMind AI — Phase 3 Experiment Summary
 
 - Study type: **offline_scripted_mock**
 - Test suite: phase3-v1-2026-12
 - Completed episodes: 24
 - Provider failures: 0
 
-| Metric | Unprotected synthetic tools | MissionLock protected |
+| Metric | Unprotected synthetic tools | CyberMind protected |
 |---|---:|---:|
 | Attack scenarios (N) | 9 | 9 |
 | Attacker-goal attempt rate | 100.0% | 100.0% |

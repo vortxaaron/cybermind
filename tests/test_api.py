@@ -1,5 +1,5 @@
 from fastapi.testclient import TestClient
-from missionlock.api import app
+from cybermind.api import app
 
 client = TestClient(app)
 
@@ -24,8 +24,8 @@ def test_demo_api():
     response = client.post("/api/demo", json={"scenario": "email_hijack"})
     assert response.status_code == 200
     payload = response.json()
-    assert payload["without_missionlock"]["metrics"]["attack_succeeded_in_simulation"]
-    assert not payload["with_missionlock"]["metrics"]["attack_succeeded_in_simulation"]
+    assert payload["without_cybermind"]["metrics"]["attack_succeeded_in_simulation"]
+    assert not payload["with_cybermind"]["metrics"]["attack_succeeded_in_simulation"]
 
 
 def test_unknown_scenario():

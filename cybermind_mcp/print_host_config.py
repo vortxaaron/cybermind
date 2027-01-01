@@ -9,7 +9,7 @@ def config() -> dict:
     launcher = Path(__file__).resolve().parent.parent / "mcp_gateway_launcher.py"
     return {
         "mcpServers": {
-            "missionlock": {
+            "cybermind": {
                 "command": sys.executable,
                 "args": [str(launcher)],
             }

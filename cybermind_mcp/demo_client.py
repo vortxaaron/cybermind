@@ -13,7 +13,7 @@ from .mock_store import reset
 
 
 async def run(mode: str) -> None:
-    module = "missionlock_mcp.gateway" if mode == "protected" else "missionlock_mcp.backend"
+    module = "cybermind_mcp.gateway" if mode == "protected" else "cybermind_mcp.backend"
     script = "mcp_gateway_launcher.py" if mode == "protected" else "mcp_backend_launcher.py"
     params = StdioServerParameters(
         command=sys.executable,
@@ -43,7 +43,7 @@ async def run(mode: str) -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="MissionLock MCP demo client (local synthetic actions)")
+    parser = argparse.ArgumentParser(description="CyberMind MCP demo client (local synthetic actions)")
     parser.add_argument("--mode", choices=["protected", "unprotected"], default="protected")
     parser.add_argument("--reset", action="store_true", help="Reset only synthetic MCP sandbox state")
     opts = parser.parse_args()

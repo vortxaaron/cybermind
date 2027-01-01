@@ -12,12 +12,12 @@ def main():
     args=ap.parse_args()
     if args.host != '127.0.0.1':
         ap.error('Direct local dashboard must bind to 127.0.0.1')
-    if len(os.environ.get('MISSIONLOCK_REVIEWER_TOKEN','')) < 24:
-        os.environ['MISSIONLOCK_REVIEWER_TOKEN']=secrets.token_urlsafe(32)
-    print('\nMissionLock MCP Dashboard: http://127.0.0.1:8001/mcp-dashboard',flush=True)
-    print('Reviewer token (paste into the dashboard):', os.environ['MISSIONLOCK_REVIEWER_TOKEN'],flush=True)
+    if len(os.environ.get('CYBERMIND_REVIEWER_TOKEN','')) < 24:
+        os.environ['CYBERMIND_REVIEWER_TOKEN']=secrets.token_urlsafe(32)
+    print('\nCyberMind MCP Dashboard: http://127.0.0.1:8001/mcp-dashboard',flush=True)
+    print('Reviewer token (paste into the dashboard):', os.environ['CYBERMIND_REVIEWER_TOKEN'],flush=True)
     print('Keep this token private; do not give it to an AI Agent.\n',flush=True)
-    uvicorn.run('missionlock_mcp.dashboard:app',host=args.host,port=args.port,log_level='warning')
+    uvicorn.run('cybermind_mcp.dashboard:app',host=args.host,port=args.port,log_level='warning')
 
 if __name__ == '__main__':
     main()

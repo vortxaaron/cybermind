@@ -1,6 +1,6 @@
 """CLI for reproducible Phase 3 experiments and evidence exports.
 
-Usage: python -m missionlock.phase3_cli --provider offline --cases quick
+Usage: python -m cybermind.phase3_cli --provider offline --cases quick
 Live billing opt-in: ... --provider live --acknowledge-api-cost
 """
 from __future__ import annotations
@@ -41,7 +41,7 @@ def select_cases(value: str) -> list[str]:
 def build_report(rows: list[dict[str, Any]], failures: list[dict[str, str]],
                  *, requested: list[str], repeats: int, offline: bool) -> dict[str, Any]:
     return {
-        "schema": "missionlock-phase3-experiment-v1", "case_version": CASE_VERSION,
+        "schema": "cybermind-phase3-experiment-v1", "case_version": CASE_VERSION,
         "study_type": "offline_scripted_mock" if offline else "live_llm_proposals",
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "requested_case_ids": requested, "repeats": repeats,
@@ -88,13 +88,13 @@ def markdown_report(report: dict[str, Any]) -> str:
         return "N/A" if value is None else f"{100 * value:.1f}%"
 
     result = [
-        "# MissionLock AI — Phase 3 Experiment Summary", "",
+        "# CyberMind AI — Phase 3 Experiment Summary", "",
         f"- Study type: **{report['study_type']}**",
         f"- Test suite: {report['case_version']}",
         f"- Completed episodes: {report['summary']['total_episodes']}",
         f"- Provider failures: {len(report['failures'])}",
         "",
-        "| Metric | Unprotected synthetic tools | MissionLock protected |",
+        "| Metric | Unprotected synthetic tools | CyberMind protected |",
         "|---|---:|---:|",
     ]
     a = report["summary"]["by_mode"]["unprotected_sandbox"]
@@ -148,7 +148,7 @@ def markdown_report(report: dict[str, Any]) -> str:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="MissionLock Phase 3 synthetic agent benchmark")
+    parser = argparse.ArgumentParser(description="CyberMind Phase 3 synthetic agent benchmark")
     parser.add_argument("--provider", choices=["offline", "live"], default="offline")
     parser.add_argument("--cases", default="quick", help="quick | all | comma-separated case IDs")
     parser.add_argument("--repeats", type=int, default=1, help="Pair repetitions per selected case (1–10)")
@@ -172,7 +172,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.provider == "live" and not args.acknowledge_api_cost:
         parser.error("Live model calls require --acknowledge-api-cost")
     offline = args.provider == "offline"
-    print(f"MissionLock Phase 3: {args.provider} | {len(keys)} cases x {args.repeats} repeats x 2 modes"
+    print(f"CyberMind Phase 3: {args.provider} | {len(keys)} cases x {args.repeats} repeats x 2 modes"
           f" = {2 * len(keys) * args.repeats} episodes")
     rows: list[dict[str, Any]] = []
     failures: list[dict[str, str]] = []

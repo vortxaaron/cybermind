@@ -1,5 +1,5 @@
 {
-  "schema": "missionlock-phase5-local-microbench-v1",
+  "schema": "cybermind-phase5-local-microbench-v1",
   "iterations_per_mode": 2000,
   "operation": "synthetic read_file (non-mutating)",
   "baseline": {

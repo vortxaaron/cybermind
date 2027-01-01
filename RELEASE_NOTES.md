@@ -1,4 +1,4 @@
-# MissionLock v0.6C Demo Edition — Release Notes
+# CyberMind v0.6C Demo Edition — Release Notes
 
 ## Goal
 

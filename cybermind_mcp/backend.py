@@ -7,7 +7,7 @@ from typing import Any
 from mcp.server import MCPServer
 from .mock_store import execute
 
-mcp = MCPServer("MissionLock Synthetic Backend")
+mcp = MCPServer("CyberMind Synthetic Backend")
 
 
 @mcp.tool()

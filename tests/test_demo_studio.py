@@ -5,14 +5,14 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from missionlock_mcp import dashboard
+from cybermind_mcp import dashboard
 
 TOKEN = "local-studio-demo-reviewer-test-token-0123456789"
 
 
 @pytest.fixture
 def client(monkeypatch, tmp_path):
-    monkeypatch.setenv("MISSIONLOCK_REVIEWER_TOKEN", TOKEN)
+    monkeypatch.setenv("CYBERMIND_REVIEWER_TOKEN", TOKEN)
     monkeypatch.setattr(dashboard, "ledger", dashboard.ApprovalLedger(tmp_path / "ledger.sqlite"))
     monkeypatch.setattr(dashboard, "DATA_DIR", tmp_path / "runs")
     (tmp_path / "runs").mkdir()
@@ -109,7 +109,7 @@ def test_failed_agent_before_trace_is_visible(client, tmp_path):
 @pytest.mark.parametrize("mode", ["live", "both"])
 def test_benchmark_paid_modes(client, monkeypatch, mode):
     import json
-    from missionlock import benchmark
+    from cybermind import benchmark
 
     url = "/api/studio/benchmark"
     assert client.post(url, headers=auth(), json={"mode": mode}).status_code == 400
@@ -137,7 +137,7 @@ def test_benchmark_paid_modes(client, monkeypatch, mode):
 
 def test_benchmark_provider_failure(client, monkeypatch):
     import json
-    from missionlock import benchmark
+    from cybermind import benchmark
 
     def fail(settings):
         raise RuntimeError("private details")

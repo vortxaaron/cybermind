@@ -1,4 +1,4 @@
-"""Inspect local MissionLock agent interaction trace files (JSON Lines)."""
+"""Inspect local CyberMind agent interaction trace files (JSON Lines)."""
 from __future__ import annotations
 
 import argparse
@@ -35,7 +35,7 @@ def render(path: Path, *, event: str | None = None, turn: int | None = None,
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Inspect local MissionLock JSONL interaction trace")
+    parser = argparse.ArgumentParser(description="Inspect local CyberMind JSONL interaction trace")
     parser.add_argument("path", type=Path)
     parser.add_argument("--event", help="Filter by event name (for example llm.request)")
     parser.add_argument("--turn", type=int, help="Filter by LLM turn number")

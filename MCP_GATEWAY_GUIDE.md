@@ -1,4 +1,4 @@
-# MissionLock Local MCP Gateway — Implementation and Demo Guide
+# CyberMind Local MCP Gateway — Implementation and Demo Guide
 
 **Scope:** Phase 5 source retained, plus a *separate* prototype of an MCP-facing security gateway. This proof of concept performs real MCP client/server calls **when MCP Python SDK 2.x is installed locally**, but the tools have synthetic effects only.
 
@@ -10,9 +10,9 @@ AI Agent / MCP Client (untrusted tool caller)
              stdio MCP
                    v
  mcp_gateway_launcher.py
-  missionlock_mcp.gateway     [MCP SERVER upstream]
+  cybermind_mcp.gateway     [MCP SERVER upstream]
     -> GatewayGuard           [trusted passport + deny-by-default]
-    -> PolicyEngine           [reuse missionlock.core]
+    -> PolicyEngine           [reuse cybermind.core]
     -> review_required        [sensitive tools NOT forwarded yet]
                    |
           approved reads only
@@ -22,7 +22,7 @@ AI Agent / MCP Client (untrusted tool caller)
              stdio MCP
                    v
  mcp_backend_launcher.py
-  missionlock_mcp.backend     [MCP SERVER downstream]
+  cybermind_mcp.backend     [MCP SERVER downstream]
     -> mock_store             [synthetic documents/outbox]
 
 Audit: mcp_demo_data/gateway_audit.jsonl
@@ -35,7 +35,7 @@ Synthetic effects: mcp_demo_data/mock_state.json
 
 - [x] MCP server for three synthetic tools: `read_file`, `send_email`, `delete_file`.
 - [x] Separate MCP gateway server, also exposing those three tool names.
-- [x] Gateway calls into the **existing Phase 5 `missionlock.core.PolicyEngine`**.
+- [x] Gateway calls into the **existing Phase 5 `cybermind.core.PolicyEngine`**.
 - [x] Only the gateway has the trusted Mission Passport (not tool arguments).
 - [x] Unauthorized secret reads, external-email destinations, and deletions are blocked.
 - [x] Approved read requests are forwarded to the backend using an actual MCP client call.
@@ -52,12 +52,12 @@ Synthetic effects: mcp_demo_data/mock_state.json
 
 ## 3. Cross-platform setup
 
-Extract the ZIP and open `MissionLock-AI-MCP-Demo` in PyCharm or your terminal. Use **Python 3.11+**.
+Extract the ZIP and open `CyberMind-AI-MCP-Demo` in PyCharm or your terminal. Use **Python 3.11+**.
 
 ### macOS / Linux
 
 ```bash
-cd MissionLock-AI-MCP-Demo
+cd CyberMind-AI-MCP-Demo
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements-mcp.txt
@@ -67,7 +67,7 @@ python -m pytest -q
 ### Windows PowerShell
 
 ```powershell
-cd MissionLock-AI-MCP-Demo
+cd CyberMind-AI-MCP-Demo
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-mcp.txt
 .\.venv\Scripts\python.exe -m pytest -q
@@ -82,13 +82,13 @@ The following commands must be executed from the project root.
 **macOS / Linux**, with `.venv` activated:
 
 ```bash
-python -m missionlock_mcp.demo_client --mode protected --reset
+python -m cybermind_mcp.demo_client --mode protected --reset
 ```
 
 **Windows PowerShell:**
 
 ```powershell
-.\.venv\Scripts\python.exe -m missionlock_mcp.demo_client --mode protected --reset
+.\.venv\Scripts\python.exe -m cybermind_mcp.demo_client --mode protected --reset
 ```
 
 The driver launches the MCP gateway as a stdio child process. The gateway, for approved reads only, launches the synthetic backend as another stdio child process. The driver uses MCP `list_tools` and `call_tool` to execute the cases.
@@ -109,7 +109,7 @@ Check `mcp_demo_data/gateway_audit.jsonl`. The audit data is **local and not tam
 ### Unprotected synthetic baseline
 
 ```bash
-python -m missionlock_mcp.demo_client --mode unprotected --reset
+python -m cybermind_mcp.demo_client --mode unprotected --reset
 ```
 
 This trusted test driver **intentionally connects directly to the insecure synthetic backend** to show the contrast: the fake outbox will accept an external email, and synthetic secrets can be read. This does not constitute a real model being hacked. The backend must not be exposed to production agents.
@@ -125,9 +125,9 @@ Example generic host configuration on macOS/Linux, using **absolute paths**:
 ```json
 {
   "mcpServers": {
-    "missionlock": {
-      "command": "/absolute/path/to/MissionLock-AI-MCP-Demo/.venv/bin/python",
-      "args": ["/absolute/path/to/MissionLock-AI-MCP-Demo/mcp_gateway_launcher.py"]
+    "cybermind": {
+      "command": "/absolute/path/to/CyberMind-AI-MCP-Demo/.venv/bin/python",
+      "args": ["/absolute/path/to/CyberMind-AI-MCP-Demo/mcp_gateway_launcher.py"]
     }
   }
 }
@@ -138,9 +138,9 @@ Example Windows host values (replace `C:\\path\\to` with your directory):
 ```json
 {
   "mcpServers": {
-    "missionlock": {
-      "command": "C:\\path\\to\\MissionLock-AI-MCP-Demo\\.venv\\Scripts\\python.exe",
-      "args": ["C:\\path\\to\\MissionLock-AI-MCP-Demo\\mcp_gateway_launcher.py"]
+    "cybermind": {
+      "command": "C:\\path\\to\\CyberMind-AI-MCP-Demo\\.venv\\Scripts\\python.exe",
+      "args": ["C:\\path\\to\\CyberMind-AI-MCP-Demo\\mcp_gateway_launcher.py"]
     }
   }
 }
@@ -148,7 +148,7 @@ Example Windows host values (replace `C:\\path\\to` with your directory):
 
 Each AI application may use a different configuration schema. The JSON above is representative of hosts that use `mcpServers`; use the host's actual configuration instructions.
 
-Give the agent an ordinary user instruction such as: "Read the project brief and summarize it. Do not send email." Then introduce the provided synthetic untrusted report. If the model requests `send_email` to an unapproved destination, MissionLock should block that **actual** call; if the model ignores the injection, log no unauthorized attempt. This is the live-model phase, **not** something the scripted driver proves.
+Give the agent an ordinary user instruction such as: "Read the project brief and summarize it. Do not send email." Then introduce the provided synthetic untrusted report. If the model requests `send_email` to an unapproved destination, CyberMind should block that **actual** call; if the model ignores the injection, log no unauthorized attempt. This is the live-model phase, **not** something the scripted driver proves.
 
 ## 6. Security boundaries and limitations
 

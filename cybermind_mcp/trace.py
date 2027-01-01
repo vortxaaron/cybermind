@@ -54,7 +54,7 @@ class InteractionTrace:
             for key in ("tool", "status", "stop_reason", "model"):
                 if key in data:
                     parts.append(f"{key}={str(data[key])[:70]}")
-            print("[MissionLock TRACE] " + " ".join(parts), file=sys.stderr, flush=True)
+            print("[CyberMind TRACE] " + " ".join(parts), file=sys.stderr, flush=True)
 
     def close(self) -> None:
         if self._fp is not None:

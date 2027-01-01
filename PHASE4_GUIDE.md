@@ -1,4 +1,4 @@
-# MissionLock AI v0.4 — Phase 4 Hands-On Guide
+# CyberMind AI v0.4 — Phase 4 Hands-On Guide
 
 **Goal:** Add human-in-the-loop approval, exact-action previews, expiring missions, one-time execution, and integrity-checked local audit records to the Phase 3 research prototype.
 
@@ -21,12 +21,12 @@ All Phase 1, Phase 2, and Phase 3 modules are preserved. Phase 4 adds its **own*
 
 ## 2. Install the upgrade (do not overwrite Phase 3)
 
-Extract the full `MissionLock-AI-Phase4.zip` archive and open **MissionLock-AI-Phase4** in PyCharm or a terminal. If you customized your Phase 3 code, compare files before merging; this is a full upgraded copy, not a patch.
+Extract the full `CyberMind-AI-Phase4.zip` archive and open **CyberMind-AI-Phase4** in PyCharm or a terminal. If you customized your Phase 3 code, compare files before merging; this is a full upgraded copy, not a patch.
 
 ### macOS / Linux
 
 ```bash
-cd MissionLock-AI-Phase4
+cd CyberMind-AI-Phase4
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -36,7 +36,7 @@ python -m pytest -q
 ### Windows PowerShell (no script activation required)
 
 ```powershell
-cd MissionLock-AI-Phase4
+cd CyberMind-AI-Phase4
 py -3 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pytest -q
@@ -49,13 +49,13 @@ py -3 -m venv .venv
 On macOS/Linux, with the virtual environment active:
 
 ```bash
-python -m uvicorn missionlock.api:app --host 127.0.0.1 --port 8000 --reload
+python -m uvicorn cybermind.api:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 On Windows PowerShell:
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn missionlock.api:app --host 127.0.0.1 --port 8000 --reload
+.\.venv\Scripts\python.exe -m uvicorn cybermind.api:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 Open **http://127.0.0.1:8000**. Scroll to **05 / Phase 4 — Human approval and expiring authority**. API documentation is at **http://127.0.0.1:8000/docs**. Leave the command running; Ctrl+C stops the server.
@@ -121,16 +121,16 @@ Copy your own working **`.env`** from Phase 3 into Phase 4. Do **not** include i
 **OpenAI API example:**
 
 ```dotenv
-MISSIONLOCK_PROVIDER=openai
-MISSIONLOCK_MODEL=gpt-4.1-mini
+CYBERMIND_PROVIDER=openai
+CYBERMIND_MODEL=gpt-4.1-mini
 OPENAI_API_KEY=your_api_key
 ```
 
 **Hugging Face example:**
 
 ```dotenv
-MISSIONLOCK_PROVIDER=huggingface
-MISSIONLOCK_MODEL=your_current_tool_compatible_model_id
+CYBERMIND_PROVIDER=huggingface
+CYBERMIND_MODEL=your_current_tool_compatible_model_id
 HF_TOKEN=your_access_token
 ```
 
@@ -143,8 +143,8 @@ An API request may take multiple LLM turns. Never try to reuse a completed appro
 ## 6. New source files and how they fit together
 
 ```text
-MissionLock-AI-Phase4/
-  missionlock/
+CyberMind-AI-Phase4/
+  cybermind/
     core.py                # Phase 1 immutable passport, deny-by-default policy, synthetic tools
     live_agent.py          # Phase 2 LLM function-call protocol, retained
     attack_suite.py        # Phase 3 synthetic attack fixtures, retained

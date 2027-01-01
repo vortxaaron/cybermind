@@ -1,9 +1,9 @@
 """Phase 5 command line evaluation and competition evidence generator.
 
 Examples:
- python -m missionlock.phase5_cli evaluate --provider offline --cases all --repeats 3
- python -m missionlock.phase5_cli analyze --input reports/phase3_live_....json
- python -m missionlock.phase5_cli perf --iterations 2000
+ python -m cybermind.phase5_cli evaluate --provider offline --cases all --repeats 3
+ python -m cybermind.phase5_cli analyze --input reports/phase3_live_....json
+ python -m cybermind.phase5_cli perf --iterations 2000
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ def _export(raw: dict[str, Any], dest: Path) -> None:
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="MissionLock Phase 5 reproducible evaluation toolkit")
+    parser = argparse.ArgumentParser(description="CyberMind Phase 5 reproducible evaluation toolkit")
     cmd = parser.add_subparsers(dest="command", required=True)
     run = cmd.add_parser("evaluate", help="Run Phase 3 pairs and produce Phase 5 evidence")
     run.add_argument("--provider", choices=["offline", "live"], default="offline")

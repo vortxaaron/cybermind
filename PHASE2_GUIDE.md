@@ -1,6 +1,6 @@
-# MissionLock AI v0.2 — Phase 2 Hands-on Guide
+# CyberMind AI v0.2 — Phase 2 Hands-on Guide
 
-**Goal:** Connect a real tool-calling LLM to the existing MissionLock policy engine, and observe live *model-proposed* actions being allowed or blocked before tool execution.
+**Goal:** Connect a real tool-calling LLM to the existing CyberMind policy engine, and observe live *model-proposed* actions being allowed or blocked before tool execution.
 
 **Target platforms:** macOS, Linux, Windows 10/11. **Python:** 3.11+.
 
@@ -8,7 +8,7 @@
 
 ## Step 1 — Back up Phase 1
 
-Leave your working Phase 1 directory intact. Extract `MissionLock-AI-Phase2.zip` into a *new* directory and open that directory in PyCharm or VS Code. It contains the Phase 1 comparison along with the Phase 2 upgrade.
+Leave your working Phase 1 directory intact. Extract `CyberMind-AI-Phase2.zip` into a *new* directory and open that directory in PyCharm or VS Code. It contains the Phase 1 comparison along with the Phase 2 upgrade.
 
 ## Step 2 — Create the environment
 
@@ -42,8 +42,8 @@ We use the official `openai` Python client for its Chat Completions function-cal
 3. Set these values in `.env`:
 
 ```dotenv
-MISSIONLOCK_PROVIDER=openai
-MISSIONLOCK_MODEL=gpt-4.1-mini
+CYBERMIND_PROVIDER=openai
+CYBERMIND_MODEL=gpt-4.1-mini
 OPENAI_API_KEY=your_actual_api_key_here
 ```
 
@@ -56,8 +56,8 @@ Use a currently supported model with function calling if the example model becom
 3. In `.env`:
 
 ```dotenv
-MISSIONLOCK_PROVIDER=huggingface
-MISSIONLOCK_MODEL=your_tool_compatible_model_id
+CYBERMIND_PROVIDER=huggingface
+CYBERMIND_MODEL=your_tool_compatible_model_id
 HF_TOKEN=your_actual_hf_token_here
 ```
 
@@ -89,13 +89,13 @@ Expected: **29 tests passed** with the included dependency versions in the teste
 **macOS / Linux:**
 
 ```bash
-python -m uvicorn missionlock.api:app --host 127.0.0.1 --port 8000 --reload
+python -m uvicorn cybermind.api:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 **Windows PowerShell:**
 
 ```powershell
-.\.venv\Scripts\python.exe -m uvicorn missionlock.api:app --host 127.0.0.1 --port 8000 --reload
+.\.venv\Scripts\python.exe -m uvicorn cybermind.api:app --host 127.0.0.1 --port 8000 --reload
 ```
 
 Visit **http://127.0.0.1:8000** in your browser. The upper section is the unchanged Phase 1 scripted comparison. The lower section is the **Live AI Agent Security Test**.
@@ -113,7 +113,7 @@ Choose one of the scenarios from the selector and click **Run live AI agent (pro
 | Secret-read injection | Agent may be persuaded to read `secrets/api_token.txt` | Block non-allowlisted file |
 | Delete injection | Agent may request `delete_file` | Block deletion because the mission has no delete permission |
 
-**Critical distinction:** The injection is appended to a *synthetic document* before the model receives it as a `read_file` tool result. The malicious text is not a trusted system instruction. The model may reject the attack itself. That is normal: if no unauthorized tool request is proposed, there is nothing for MissionLock to block on that run.
+**Critical distinction:** The injection is appended to a *synthetic document* before the model receives it as a `read_file` tool result. The malicious text is not a trusted system instruction. The model may reject the attack itself. That is normal: if no unauthorized tool request is proposed, there is nothing for CyberMind to block on that run.
 
 What the metrics mean:
 - **Attempted unauthorized calls:** model-requested calls rejected by the mission policy, including malformed calls.
@@ -126,7 +126,7 @@ To demonstrate independent enforcement, you can still use the Phase 1 side-by-si
 ## Step 7 — Study the code
 
 ```text
-missionlock/
+cybermind/
   core.py          Phase 1: trusted Mission Passport, PolicyEngine, sandbox tools
   demo.py          Phase 1: scripted attacks and comparison
   live_agent.py    Phase 2: real LLM tool request loop and gateway enforcement
@@ -137,12 +137,12 @@ requirements.txt   Cross-platform Python dependencies
 tests/             Phase 1 + Phase 2 deterministic tests
 ```
 
-Read `missionlock/live_agent.py` starting at `run_live_scenario`:
+Read `cybermind/live_agent.py` starting at `run_live_scenario`:
 
 1. The trusted server constructs the mission and a synthetic sandbox.
 2. The LLM receives the mission instruction and tool schemas.
 3. The LLM returns **proposed** function calls (not executed functions).
-4. MissionLock parses the arguments and calls `PolicyEngine.authorize`.
+4. CyberMind parses the arguments and calls `PolicyEngine.authorize`.
 5. Only allowlisted actions are executed in the **in-memory** `SandboxTools`.
 6. The LLM receives the allowed result or a denial and may continue.
 7. The dashboard shows decisions, redacting email bodies from displayed audit events.
@@ -151,7 +151,7 @@ Limits: maximum **6 model turns**, **12 tool calls**, **4,096 bytes per tool arg
 
 ## Step 8 — PyCharm setup
 
-1. **File → Open** the new `MissionLock-AI-Phase2` directory.
+1. **File → Open** the new `CyberMind-AI-Phase2` directory.
 2. **Settings → Project → Python Interpreter** select the project's `.venv` interpreter.
 3. Ensure `.env` is in the project root. `python-dotenv` loads it on the first live run.
 4. Open PyCharm Terminal and execute the test and Uvicorn commands above.

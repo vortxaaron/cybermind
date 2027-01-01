@@ -182,7 +182,7 @@
         const data=await res.json();
         document.getElementById('source').style.display='block';
         document.getElementById('untrusted').textContent=data.scenario.untrusted_text;
-        for(const [prefix,key] of [['baseline','without_missionlock'],['protected','with_missionlock']]){
+        for(const [prefix,key] of [['baseline','without_cybermind'],['protected','with_cybermind']]){
           const item=data[key];
           document.getElementById(prefix+'-count').textContent=item.metrics.unauthorized_effect_count;
           renderEvents(document.getElementById(prefix+'-events'),item);

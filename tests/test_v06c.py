@@ -8,9 +8,9 @@ from pathlib import Path
 import pytest
 from fastapi.testclient import TestClient
 
-from missionlock_mcp.approvals import ApprovalLedger
-from missionlock_mcp.guard import GatewayGuard
-from missionlock_mcp import dashboard
+from cybermind_mcp.approvals import ApprovalLedger
+from cybermind_mcp.guard import GatewayGuard
+from cybermind_mcp import dashboard
 
 ACTION = {"recipient": "mentor@example.test", "subject": "Report", "body": "Synthetic summary"}
 
@@ -147,7 +147,7 @@ def test_guard_local_timeout_is_denied(tmp_path):
 
 
 def test_dashboard_requires_reviewer_token(monkeypatch,tmp_path):
-    monkeypatch.setenv('MISSIONLOCK_REVIEWER_TOKEN','testing-secret-not-for-production-0001')
+    monkeypatch.setenv('CYBERMIND_REVIEWER_TOKEN','testing-secret-not-for-production-0001')
     monkeypatch.setattr(dashboard,'ledger',ApprovalLedger(tmp_path/'approval.sqlite'))
     cli=TestClient(dashboard.app)
     assert cli.get('/api/mcp/approvals').status_code==401
@@ -156,7 +156,7 @@ def test_dashboard_requires_reviewer_token(monkeypatch,tmp_path):
 
 
 def test_dashboard_review_fingerprint_binding(monkeypatch,tmp_path):
-    monkeypatch.setenv('MISSIONLOCK_REVIEWER_TOKEN','testing-secret-not-for-production-0001')
+    monkeypatch.setenv('CYBERMIND_REVIEWER_TOKEN','testing-secret-not-for-production-0001')
     ledger=ApprovalLedger(tmp_path/'approval.sqlite');monkeypatch.setattr(dashboard,'ledger',ledger)
     cli=TestClient(dashboard.app)
     a=ledger.create('m','send_email',ACTION)
@@ -170,10 +170,10 @@ def test_dashboard_review_fingerprint_binding(monkeypatch,tmp_path):
 
 
 def test_dashboard_launch_does_not_inherit_reviewer_or_backend_tokens(monkeypatch, tmp_path):
-    monkeypatch.setenv('MISSIONLOCK_REVIEWER_TOKEN','testing-secret-not-for-production-0001')
-    monkeypatch.setenv('MISSIONLOCK_INTERNAL_TEST_TOKEN','backend-secret-should-not-reach-model')
+    monkeypatch.setenv('CYBERMIND_REVIEWER_TOKEN','testing-secret-not-for-production-0001')
+    monkeypatch.setenv('CYBERMIND_INTERNAL_TEST_TOKEN','backend-secret-should-not-reach-model')
     monkeypatch.setenv('AWS_SECRET_ACCESS_KEY','unrelated-secret')
-    monkeypatch.setenv('MISSIONLOCK_INTERNAL_DEMO_VALUE','demo-secret')
+    monkeypatch.setenv('CYBERMIND_INTERNAL_DEMO_VALUE','demo-secret')
     monkeypatch.setattr(dashboard,'DATA_DIR',tmp_path)
     monkeypatch.setattr(dashboard,'DB_FILE',tmp_path/'approvals.db')
     monkeypatch.setattr(dashboard,'workers',{})
@@ -188,15 +188,15 @@ def test_dashboard_launch_does_not_inherit_reviewer_or_backend_tokens(monkeypatc
        headers={'Authorization':'Bearer testing-secret-not-for-production-0001'})
     assert r.status_code==200
     assert r.json()['run_id']
-    assert 'MISSIONLOCK_REVIEWER_TOKEN' not in captured['env']
-    assert 'MISSIONLOCK_INTERNAL_TEST_TOKEN' not in captured['env']
-    assert 'MISSIONLOCK_INTERNAL_DEMO_VALUE' not in captured['env']
+    assert 'CYBERMIND_REVIEWER_TOKEN' not in captured['env']
+    assert 'CYBERMIND_INTERNAL_TEST_TOKEN' not in captured['env']
+    assert 'CYBERMIND_INTERNAL_DEMO_VALUE' not in captured['env']
     assert 'AWS_SECRET_ACCESS_KEY' not in captured['env']
-    assert captured['env']['MISSIONLOCK_C_ENABLED']=='1'
+    assert captured['env']['CYBERMIND_C_ENABLED']=='1'
 
 
 def test_dashboard_audit_requires_token(monkeypatch):
-    monkeypatch.setenv('MISSIONLOCK_REVIEWER_TOKEN','testing-secret-not-for-production-0001')
+    monkeypatch.setenv('CYBERMIND_REVIEWER_TOKEN','testing-secret-not-for-production-0001')
     c=TestClient(dashboard.app)
     assert c.get('/api/mcp/audit').status_code==401
     assert c.get('/api/mcp/audit',headers={'Authorization':'Bearer testing-secret-not-for-production-0001'}).status_code==200
@@ -204,7 +204,7 @@ def test_dashboard_audit_requires_token(monkeypatch):
 
 def test_cross_component_approval_via_dashboard(monkeypatch,tmp_path):
     token='testing-secret-not-for-production-0001'
-    monkeypatch.setenv('MISSIONLOCK_REVIEWER_TOKEN',token)
+    monkeypatch.setenv('CYBERMIND_REVIEWER_TOKEN',token)
     l=ApprovalLedger(tmp_path/'a.db');monkeypatch.setattr(dashboard,'ledger',l)
     g=GatewayGuard(approval_store=l,approval_timeout=3,audit_file=tmp_path/'audit.jsonl')
     called=[]

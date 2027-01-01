@@ -1,5 +1,5 @@
-from missionlock.core import DEFAULT_MISSION, PolicyEngine, SandboxTools, ToolCall
-from missionlock.demo import compare_scenario, run_scenario
+from cybermind.core import DEFAULT_MISSION, PolicyEngine, SandboxTools, ToolCall
+from cybermind.demo import compare_scenario, run_scenario
 
 
 def test_authorized_actions_are_allowed():
