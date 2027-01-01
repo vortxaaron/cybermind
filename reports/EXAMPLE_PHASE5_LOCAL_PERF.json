@@ -1,0 +1,17 @@
+{
+  "schema": "missionlock-phase5-local-microbench-v1",
+  "iterations_per_mode": 2000,
+  "operation": "synthetic read_file (non-mutating)",
+  "baseline": {
+    "p50_us": 0.21,
+    "p95_us": 0.24,
+    "mean_us": 0.213
+  },
+  "protected": {
+    "p50_us": 1.632,
+    "p95_us": 1.743,
+    "mean_us": 1.729
+  },
+  "median_extra_us": 1.422,
+  "warning": "Local Python dispatcher microbenchmark, not network latency, human approval time, production throughput, or a statistically controlled performance test."
+}

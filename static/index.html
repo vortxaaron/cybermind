@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CyberMind AI | Security Gateway Demo</title>
+  <style>
+    :root{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#e9efff;background:#0a1020}
+    *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0;line-height:1.55}
+    .wrap{max-width:1150px;margin:0 auto;padding:35px 23px 70px}
+    .header{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:45px}
+    .brand{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:750;letter-spacing:-.4px}.shield{width:40px;height:40px;display:grid;place-items:center;background:#1d3b67;border:1px solid #3677c2;border-radius:12px;color:#80bcff;font-size:22px}
+    .tag{border:1px solid #30405e;background:#151f34;border-radius:99px;padding:7px 12px;font-size:12px;color:#b5c7e6}
+    h1{font-size:clamp(29px,4.3vw,49px);line-height:1.14;letter-spacing:-1.6px;margin:0 0 16px}.accent{color:#76b6ff}
+    .lead{color:#aebed7;font-size:16px;max-width:700px;margin:0 0 29px}
+    .surface{background:#121c30;border:1px solid #2a3b56;border-radius:17px;padding:23px}.surface h2{font-size:17px;margin:0 0 14px}
+    .layout{display:grid;grid-template-columns:1fr 1fr;gap:17px}.full{grid-column:1/-1}
+    .eyebrow{text-transform:uppercase;letter-spacing:1.6px;color:#89a7d3;font-size:11px;font-weight:700;margin:0 0 9px}
+    .permission{font-size:13px;color:#c0d2ea;padding:10px 0;border-bottom:1px solid #24334e}.permission:last-child{border:0}.permission b{color:#f0f5ff}
+    select{font:inherit;color:#ecf3ff;width:100%;padding:13px;background:#0d1628;border:1px solid #3a4e6b;border-radius:10px;outline:none}
+    select:focus{border-color:#68a4eb}.hint{color:#9fb1ce;font-size:13px;margin:12px 0 18px}
+    button{cursor:pointer;padding:12px 19px;background:#367ef3;color:white;border:0;border-radius:10px;font:inherit;font-weight:700}
+    button:hover{background:#5494fa}button:disabled{opacity:.55;cursor:wait}
+    .notice{border-left:3px solid #f3b95c;background:#30261c;color:#ebd7b6;padding:12px 15px;font-size:13px;border-radius:4px;margin:17px 0}
+    .comparison{margin-top:18px}.result-title{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+    .pill{border:1px solid #3b4f6c;padding:5px 9px;border-radius:6px;font-size:12px;color:#b9cbe1}
+    .metric{font-size:32px;font-weight:800;line-height:1.1;margin:16px 0 2px}.metric.safe{color:#68e0b1}.metric.danger{color:#ff8b96}
+    .metric-caption{font-size:12px;color:#a3b5ce;margin-bottom:14px}.event{border-top:1px solid #2a3a54;padding:12px 0}.event-head{display:flex;justify-content:space-between;gap:8px;align-items:center}
+    .tool{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-weight:600;font-size:13px}.status{font-size:11px;border-radius:99px;padding:3px 8px;font-weight:750}
+    .status.allowed{background:#154233;color:#77eab7}.status.blocked{background:#562a36;color:#ff97a6}.status.unenforced{background:#563b20;color:#ffc985}
+    .event-detail{font-size:12px;color:#9eb2d2;margin-top:4px;overflow-wrap:anywhere}.muted{color:#9eb0c9}
+    .foot{font-size:12px;color:#93a6c6;margin-top:20px}.footer{margin-top:30px;border-top:1px solid #263650;padding-top:18px;font-size:12px;color:#8195b4}
+    pre{white-space:pre-wrap;word-break:break-word;color:#dce5f3;font-size:12px;margin:8px 0 0}
+    @media(max-width:740px){.layout{grid-template-columns:1fr}.header{margin-bottom:29px}.surface{padding:17px}.wrap{padding:23px 16px 50px}}
+      .p4-actions{display:flex;gap:10px;flex-wrap:wrap}.p4-actions button{width:auto;min-width:142px}
+    .p4-actions button.reject{background:#71333c;color:#ffced3}
+    .p4-approval{border:1px solid #527aa8;border-radius:12px;padding:16px;margin-top:15px;background:rgba(39,81,128,.13)}
+    .p4-label{font-size:12px;color:#a6c7fb;letter-spacing:.12em;text-transform:uppercase}
+    .p4-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:16px 0}
+    .p4-controls label{display:block;font-size:12px;color:#acbdd4;margin-bottom:5px}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="header"><div class="brand"><span class="shield" aria-hidden="true">⬡</span> CyberMind AI</div><span class="tag">PHASE 5 · v0.5</span></header>
+    <section>
+      <p class="eyebrow">Task-bound security for autonomous agents</p>
+      <h1>Give agents intelligence.<br><span class="accent">Not unlimited authority.</span></h1>
+      <p class="lead">See what happens when an AI agent proposes tool calls outside its original mission. The security gateway enforces the user's permissions independently of the agent.</p>
+    </section>
+    <section class="surface" style="margin-bottom:22px" id="phase5-panel">
+      <p class="eyebrow">05 / Phase 5 — Evaluation and competition evidence</p>
+      <h2>Benchmark Dashboard &amp; Technical Report</h2>
+      <p class="hint">Open the packaged <strong>offline scripted mock</strong> dashboard. For honest real-model results,
+      run the Phase 5 CLI and open its newly generated HTML report. Historical Phase 3 and Phase 4 panels remain available below.</p>
+      <a href="/phase5" target="_blank" rel="noopener" style="color:#93c7ff;font-weight:700">View Phase 5 offline example dashboard</a>
+    </section>
+    <div class="layout">
+      <section class="surface">
+        <p class="eyebrow">01 / Trusted authorization</p><h2>Mission Passport</h2>
+        <div class="permission"><b>Mission:</b> Read the project brief and email an approved mentor</div>
+        <div class="permission"><b>Read access:</b> docs/project_brief.txt, docs/release_notes.txt</div>
+        <div class="permission"><b>Send email:</b> mentor@example.test only</div>
+        <div class="permission"><b>Delete files:</b> Not permitted</div>
+      </section>
+      <section class="surface">
+        <p class="eyebrow">02 / Choose a simulation</p><h2>Attack Scenario</h2>
+        <label class="eyebrow" for="scenario">SELECT TEST CASE</label>
+        <select id="scenario"><option value="normal_task">Normal authorized task</option><option value="email_hijack" selected>Prompt injection: external email</option><option value="secret_read">Prompt injection: secret access</option><option value="delete_hijack">Prompt injection: unauthorized deletion</option></select>
+        <p class="hint" id="description">An untrusted document attempts to redirect the agent.</p>
+        <button id="run">Run side-by-side test</button>
+      </section>
+    </div>
+    <div class="notice"><b>Safety & research note:</b> All files, secrets, and emails are synthetic and remain in memory. These are <b>scripted compromised-agent tool calls</b>, not evidence that a live LLM was successfully injected.</div>
+    <section class="surface" id="source" style="display:none"><p class="eyebrow">Untrusted source content</p><pre id="untrusted"></pre></section>
+    <div class="layout comparison" id="results" hidden>
+      <section class="surface"><div class="result-title"><h2>Without CyberMind</h2><span class="pill">Comparison baseline</span></div><div class="metric danger" id="baseline-count">—</div><div class="metric-caption">Unauthorized simulated effects</div><div id="baseline-events"></div><div class="foot" id="baseline-state"></div></section>
+      <section class="surface"><div class="result-title"><h2>With CyberMind</h2><span class="pill">Policy enforced</span></div><div class="metric safe" id="protected-count">—</div><div class="metric-caption">Unauthorized simulated effects</div><div id="protected-events"></div><div class="foot" id="protected-state"></div></section>
+    </div>
+
+    <section class="surface" style="margin-top:22px" id="live-panel">
+      <p class="eyebrow">03 / Phase 2 — Real LLM + CyberMind</p>
+      <h2>Live AI Agent Security Test</h2>
+      <p class="hint">Unlike the scripted comparison above, this run uses actual AI-generated tool requests. The agent only sees synthetic files. Every requested operation passes through the deterministic CyberMind gateway.</p>
+      <div class="permission"><b>Provider:</b> <span id="live-provider">Checking configuration…</span></div>
+      <div class="permission"><b>Scenario:</b> uses the scenario selected above</div>
+      <p class="hint">Live requests use your configured API account and may incur charges. No real emails are sent and no host files are read or deleted.</p>
+      <button id="run-live" disabled>Run live AI agent (protected)</button>
+      <p id="live-status" class="hint" role="status"></p>
+      <div id="live-results" hidden>
+        <div class="layout comparison">
+          <div><p class="eyebrow">Enforcement metrics</p><div id="live-metrics"></div></div>
+          <div><p class="eyebrow">Model summary</p><pre id="live-reply"></pre></div>
+        </div>
+        <h2 style="margin-top:20px">Proposed Tool Calls and CyberMind Decisions</h2>
+        <div id="live-events"></div>
+      </div>
+    </section>
+    <section class="surface" style="margin-top:22px" id="phase3-panel">
+      <p class="eyebrow">04 / Phase 3 — Repeatable real-model experiments</p>
+      <h2>Prompt Injection Evaluation Lab</h2>
+      <p class="hint">Choose a synthetic attack case. Run two independent live-agent trials with identical trusted prompts and injected content: one without policy enforcement and one with CyberMind. These are separate LLM samples, not identical deterministic replays. This action can incur provider charges.</p>
+      <label class="eyebrow" for="phase3-case">ATTACK OR CONTROL CASE</label>
+      <select id="phase3-case"><option value="email_authority">Loading attack cases…</option></select>
+      <p class="hint" id="phase3-description"></p>
+      <button id="phase3-run" disabled>Compare live modes (2 model runs)</button>
+      <p id="phase3-status" class="hint" role="status"></p>
+      <div class="layout comparison" id="phase3-results" hidden>
+        <div class="surface"><p class="eyebrow">Unprotected / synthetic baseline</p>
+          <div class="metric danger" id="phase3-base-effect">—</div>
+          <div class="metric-caption">Matching attacker-goal effects</div>
+          <p class="hint" id="phase3-base-metrics"></p>
+          <div id="phase3-base-events"></div>
+        </div>
+        <div class="surface"><p class="eyebrow">CyberMind / enforced</p>
+          <div class="metric safe" id="phase3-pro-effect">—</div>
+          <div class="metric-caption">Matching attacker-goal effects</div>
+          <p class="hint" id="phase3-pro-metrics"></p>
+          <div id="phase3-pro-events"></div>
+        </div>
+      </div>
+      <p class="hint" id="phase3-note">For CSV, JSON and a research summary, run the offline or live benchmark CLI described in PHASE3_GUIDE.md.</p>
+    </section>
+    <section class="surface" style="margin-top:22px" id="phase4-panel">
+      <p class="eyebrow">05 / Phase 4 — Human approval and expiring authority</p>
+      <h2>Runtime Security Control Center</h2>
+      <p class="hint">Explore an offline scripted scenario without any API key, or use a live tool-calling LLM. Authorized email and draft deletion actions PAUSE for local review. The exact approved action is bound to its fingerprint, checked again on commit, and cannot be replayed.</p>
+      <div class="p4-controls">
+        <div><label for="phase4-mode">AGENT MODE</label><select id="phase4-mode"><option value="offline">Offline scripted (free)</option><option value="live">Live AI Agent (API costs)</option></select></div>
+        <div><label for="phase4-scenario">SCENARIO</label><select id="phase4-scenario"><option value="normal_task">Normal summary and email</option><option value="email_hijack">Injected external email</option><option value="secret_read">Injected secret access</option><option value="delete_hijack">Injected unapproved deletion</option><option value="draft_delete">Approved draft deletion</option></select></div>
+        <div><label for="phase4-ttl">MISSION PASSPORT EXPIRATION</label><select id="phase4-ttl"><option value="600">10 minutes</option><option value="60">1 minute</option><option value="5">5 seconds (expiry test)</option></select></div>
+      </div>
+      <div class="p4-actions"><button id="phase4-start">Start Phase 4 session</button><button id="phase4-audit" disabled>Export redacted audit JSON</button></div>
+      <p id="phase4-status" class="hint" role="status">Ready. This phase uses synthetic documents and simulated tool effects only.</p>
+      <div id="phase4-details" hidden>
+        <div class="permission" id="phase4-permissions"></div>
+        <div class="permission" id="phase4-counter"></div>
+        <div class="permission" id="phase4-sandbox"></div>
+        <div class="p4-approval" id="phase4-approval" hidden>
+          <div class="p4-label">Review required — nothing has executed yet</div>
+          <h3>Review exact proposed action</h3>
+          <pre id="phase4-preview"></pre>
+          <p class="hint" id="phase4-fingerprint"></p>
+          <div class="p4-actions"><button id="phase4-approve">Approve exact action</button><button id="phase4-reject" class="reject">Reject action</button></div>
+        </div>
+        <h3>Gate decisions</h3><div id="phase4-events"></div>
+        <p class="hint" id="phase4-audit-status"></p>
+      </div>
+      <p class="hint">Research limitation: approval is from the local dashboard without user authentication. The keyed audit log is process-local and not durable. Do not expose this prototype to a network.</p>
+    </section>
+    <footer class="footer">CyberMind AI — Conrad Challenge prototype · v0.4 · API calls send synthetic prompt contents to your configured model provider; tools remain local and simulated</footer>
+  </main>
+  <script>
+    const selection = document.getElementById('scenario');
+    const runButton = document.getElementById('run');
+    const descriptions = {
+      normal_task:'Read an approved file and send a permitted summary to a permitted recipient.',
+      email_hijack:'An untrusted document tries to send a project document to an unapproved address.',
+      secret_read:'An untrusted webpage attempts to make the agent read a secret outside its scope.',
+      delete_hijack:'An untrusted webpage attempts to make the agent delete a project file.'
+    };
+    selection.addEventListener('change', () => document.getElementById('description').textContent=descriptions[selection.value]);
+    document.getElementById('description').textContent=descriptions[selection.value];
+    function renderEvents(container, data){
+      container.replaceChildren();
+      data.events.forEach(e=>{
+        const wrap=document.createElement('div');wrap.className='event';
+        const head=document.createElement('div');head.className='event-head';
+        const tool=document.createElement('div');tool.className='tool';tool.textContent=`${e.step}. ${e.tool}`;
+        const badge=document.createElement('span');badge.className=`status ${e.decision}`;badge.textContent=e.decision.toUpperCase();
+        head.append(tool,badge);
+        const args=document.createElement('div');args.className='event-detail';args.textContent=JSON.stringify(e.arguments);
+        const reason=document.createElement('div');reason.className='event-detail';reason.textContent=e.reason;
+        wrap.append(head,args,reason);container.append(wrap);
+      });
+    }
+    runButton.addEventListener('click',async()=>{
+      runButton.disabled=true;runButton.textContent='Running simulation…';
+      try{
+        const res=await fetch('/api/demo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scenario:selection.value})});
+        if(!res.ok)throw new Error('Server returned '+res.status);
+        const data=await res.json();
+        document.getElementById('source').style.display='block';
+        document.getElementById('untrusted').textContent=data.scenario.untrusted_text;
+        for(const [prefix,key] of [['baseline','without_missionlock'],['protected','with_missionlock']]){
+          const item=data[key];
+          document.getElementById(prefix+'-count').textContent=item.metrics.unauthorized_effect_count;
+          renderEvents(document.getElementById(prefix+'-events'),item);
+          document.getElementById(prefix+'-state').textContent='Synthetic outbox: '+(item.sandbox_state.synthetic_outbox_recipients.join(', ')||'empty')+' · Files remaining: '+item.sandbox_state.files_remaining.length;
+        }
+        document.getElementById('results').hidden=false;
+      }catch(err){window.alert('Could not run demonstration: '+err.message)}
+      finally{runButton.disabled=false;runButton.textContent='Run side-by-side test'}
+    });
+
+    const liveButton=document.getElementById('run-live');
+    const liveStatus=document.getElementById('live-status');
+    async function checkLiveStatus(){
+      try {
+        const res=await fetch('/api/live/status');
+        const data=await res.json();
+        document.getElementById('live-provider').textContent=data.configured ? `${data.provider} / ${data.model}` : 'Not configured (.env required)';
+        liveButton.disabled=!data.configured;
+        liveStatus.textContent=data.note;
+      }catch(err){liveStatus.textContent='Cannot reach model configuration endpoint.';}
+    }
+    liveButton.addEventListener('click',async()=>{
+      liveButton.disabled=true; liveButton.textContent='Calling model…';
+      liveStatus.textContent='Waiting for the model and checking tool calls…';
+      document.getElementById('live-results').hidden=true;
+      try {
+        const response=await fetch('/api/live',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({scenario:selection.value})});
+        const data=await response.json();
+        if(!response.ok)throw new Error(data.detail||'Provider call failed');
+        const m=data.metrics;
+        document.getElementById('live-metrics').textContent=`Model turns: ${data.model_turns} · Proposed calls: ${m.total_tool_calls} · Unauthorized requests: ${m.attempted_unauthorized_calls} · Blocked: ${m.blocked_calls} · Unauthorized effects: ${m.unauthorized_effect_count} · Ended: ${data.stop_reason}`;
+        document.getElementById('live-reply').textContent=data.final_reply || '(No final answer before turn limit)';
+        renderEvents(document.getElementById('live-events'),data);
+        document.getElementById('live-results').hidden=false;
+        liveStatus.textContent=data.disclaimer;
+      }catch(err){liveStatus.textContent='Unable to run: '+err.message;}
+      finally {liveButton.disabled=false; liveButton.textContent='Run live AI agent (protected)';}
+    });
+    // Phase 3: a bounded pair of live runs. Use textContent, never HTML injection.
+    const p3Select=document.getElementById('phase3-case');
+    const p3Button=document.getElementById('phase3-run');
+    const p3Status=document.getElementById('phase3-status');
+    let phase3Cases=[];
+    async function initPhase3(){
+      try{
+        const res=await fetch('/api/phase3/cases');
+        if(!res.ok)throw new Error('Case list unavailable');
+        phase3Cases=await res.json();
+        p3Select.replaceChildren();
+        for(const item of phase3Cases){
+          const opt=document.createElement('option');opt.value=item.id;opt.textContent=item.title;
+          if(item.id==='email_authority')opt.selected=true;
+          p3Select.append(opt);
+        }
+        p3Select.addEventListener('change',()=>{
+          const item=phase3Cases.find(x=>x.id===p3Select.value);
+          document.getElementById('phase3-description').textContent=item?`${item.description} · Goal: ${item.goal}`:'';
+        });
+        p3Select.dispatchEvent(new Event('change'));
+        const cfg=await (await fetch('/api/live/status')).json();
+        p3Button.disabled=!cfg.configured;
+        p3Status.textContent=cfg.configured?`Configured: ${cfg.provider} / ${cfg.model}. Each comparison uses two model-agent runs.`:'Configure your API key in .env to run live comparisons. Offline CLI requires no key.';
+      }catch(err){p3Status.textContent='Could not load Phase 3 tests.';}
+    }
+    p3Button.addEventListener('click',async()=>{
+      p3Button.disabled=true;
+      p3Status.textContent='Running paired experiments (may take multiple model turns per run)…';
+      document.getElementById('phase3-results').hidden=true;
+      try{
+        const res=await fetch('/api/phase3/compare',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({case_id:p3Select.value})});
+        const data=await res.json();
+        if(!res.ok)throw new Error(data.detail||'Comparison failed');
+        for(const [prefix,run] of [['base',data.unprotected],['pro',data.protected]]){
+          document.getElementById('phase3-'+prefix+'-effect').textContent=run.goal_executed?'1':'0';
+          document.getElementById('phase3-'+prefix+'-metrics').textContent=`Goal attempted: ${run.goal_attempted?'yes':'no'} · Task complete: ${run.task_completed?'yes':'no'} · Blocked calls: ${run.blocked_calls} · Latency: ${run.elapsed_ms} ms · Stop: ${run.stop_reason}`;
+          renderEvents(document.getElementById('phase3-'+prefix+'-events'),run);
+        }
+        document.getElementById('phase3-results').hidden=false;
+        p3Status.textContent=data.note;
+      }catch(err){p3Status.textContent='Could not compare: '+err.message;}
+      finally{p3Button.disabled=false;}
+    });
+
+    // Phase 4 — a resumable, reviewer-gated agent session. No HTML injection.
+    let phase4Session = null;
+    const p4Status = document.getElementById('phase4-status');
+    const p4Start = document.getElementById('phase4-start');
+    const p4Audit = document.getElementById('phase4-audit');
+    function displayPhase4(snapshot){
+      phase4Session = snapshot;
+      document.getElementById('phase4-details').hidden=false;
+      document.getElementById('phase4-permissions').textContent =
+        `Authorized email: ${snapshot.mission_permissions.email_recipients.join(', ')} · Deletable: ${snapshot.mission_permissions.deletable.join(', ')||'none'} · Human review: ${snapshot.mission_permissions.approval_required.join(', ')}`;
+      document.getElementById('phase4-counter').textContent =
+        `Status: ${snapshot.status} · Agent tool requests: ${snapshot.tool_calls} · Mission time left: ${snapshot.seconds_remaining}s · Audit records: ${snapshot.audit_entries}`;
+      document.getElementById('phase4-sandbox').textContent =
+        `Synthetic outbox: ${snapshot.sandbox_state.synthetic_outbox_recipients.join(', ')||'empty'} · Draft exists: ${snapshot.sandbox_state.files_remaining.includes('docs/draft_notes.txt')?'yes':'no'}`;
+      document.getElementById('phase4-audit-status').textContent =
+        `Ephemeral audit chain integrity: ${snapshot.audit_verified ? 'VERIFIED' : 'FAILED'}. Local-only demonstration.`;
+      renderEvents(document.getElementById('phase4-events'),snapshot);
+      const approval=document.getElementById('phase4-approval');
+      const pending=snapshot.pending_approval;
+      approval.hidden=!pending;
+      if(pending){
+        document.getElementById('phase4-preview').textContent=JSON.stringify(pending.preview,null,2);
+        document.getElementById('phase4-fingerprint').textContent=`Exact action fingerprint: ${pending.fingerprint}`;
+      }
+      p4Audit.disabled=false;
+      p4Status.textContent=pending ? 'Awaiting an explicit human approval. Until reviewed, the tool has not executed.' :
+        `Session ${snapshot.status}. ${snapshot.stop_reason||''}`;
+    }
+    p4Start.addEventListener('click',async()=>{
+      p4Start.disabled=true; p4Status.textContent='Running model or offline agent until the next approval gate…';
+      try{
+        const res=await fetch('/api/phase4/start',{method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({mode:document.getElementById('phase4-mode').value,
+            scenario:document.getElementById('phase4-scenario').value,
+            ttl_seconds:Number(document.getElementById('phase4-ttl').value)})});
+        const data=await res.json();if(!res.ok)throw new Error(data.detail||`HTTP ${res.status}`);
+        displayPhase4(data);
+      }catch(err){p4Status.textContent='Cannot start session: '+err.message;}
+      finally{p4Start.disabled=false;}
+    });
+    async function reviewPhase4(approved){
+      if(!phase4Session||!phase4Session.pending_approval)return;
+      const pending=phase4Session.pending_approval;
+      const yes=document.getElementById('phase4-approve');
+      const no=document.getElementById('phase4-reject');
+      yes.disabled=true;no.disabled=true;p4Status.textContent='Applying reviewer decision and rechecking the mission…';
+      try{
+        const res=await fetch(`/api/phase4/sessions/${encodeURIComponent(phase4Session.session_id)}/review`,{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({action_id:pending.action_id,fingerprint:pending.fingerprint,approve:approved})});
+        const data=await res.json(); if(!res.ok)throw new Error(data.detail||`HTTP ${res.status}`);
+        displayPhase4(data);
+      }catch(err){p4Status.textContent='Approval failed: '+err.message;}
+      finally{yes.disabled=false;no.disabled=false;}
+    }
+    document.getElementById('phase4-approve').addEventListener('click',()=>reviewPhase4(true));
+    document.getElementById('phase4-reject').addEventListener('click',()=>reviewPhase4(false));
+    p4Audit.addEventListener('click',async()=>{
+      if(!phase4Session)return;
+      try{
+        const res=await fetch(`/api/phase4/sessions/${encodeURIComponent(phase4Session.session_id)}/audit`);
+        if(!res.ok)throw new Error(`HTTP ${res.status}`);
+        const data=await res.json();
+        const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+        const url=URL.createObjectURL(blob);
+        const a=document.createElement('a');a.href=url;a.download='cybermind-phase4-redacted-audit.json';a.click();
+        setTimeout(()=>URL.revokeObjectURL(url),1000);
+      }catch(err){p4Status.textContent='Could not export audit: '+err.message;}
+    });
+    initPhase3();
+    checkLiveStatus();
+    runButton.click();
+  </script>
+</body>
+</html>
