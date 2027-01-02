@@ -1,4 +1,6 @@
-"""Build docs/ (the GitHub Pages site) from static/mcp_dashboard.html.
+"""Build docs/ (the GitHub Pages site).
+
+site/home/ becomes the home page. static/mcp_dashboard.html becomes dashboard/.
 
 Run from anywhere:  python site/build.py
 Each replacement must match exactly once, so dashboard edits that would break
@@ -10,10 +12,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE, DOCS = ROOT / "site", ROOT / "docs"
+DASHBOARD = DOCS / "dashboard"
 recorded = json.loads((SITE / "recorded.json").read_text(encoding="utf-8"))
 day = recorded["recorded_utc"][:10]
 
-BANNER = f"""<div class="notice teal" id="demo-banner" style="margin-bottom:16px"><strong>Recorded website demo.</strong> This page replays outputs saved from the local Python app. Offline results were recorded on {day}. No AI model or server runs here, and your clicks stay in this browser tab. Agent timelines are slowed down for playback.</div>
+BANNER = f"""<div class="notice teal" id="demo-banner" style="margin-bottom:16px"><strong>Recorded website demo.</strong> This page replays outputs saved from the local Python app. Offline results were recorded on {day}. No AI model or server runs here, and your clicks stay in this browser tab. Agent timelines are slowed down for playback. <a href="../" style="color:var(--teal)">← CyberMind home</a></div>
 """
 REPLACEMENTS = [
     ("</style>", ".controls label{min-width:0;max-width:100%}#case-select{width:100%}</style>"),
@@ -51,10 +54,12 @@ for old, new in REPLACEMENTS:
         raise SystemExit(f"Expected exactly one match, found {html.count(old)}: {old[:80]!r}")
     html = html.replace(old, new)
 
-(DOCS / "data").mkdir(parents=True, exist_ok=True)
-(DOCS / "index.html").write_text(html, encoding="utf-8")
+shutil.rmtree(DOCS, ignore_errors=True)  # docs/ is entirely generated
+shutil.copytree(SITE / "home", DOCS)
 (DOCS / ".nojekyll").touch()
-shutil.copy(SITE / "demo-api.js", DOCS / "demo-api.js")
+(DASHBOARD / "data").mkdir(parents=True)
+(DASHBOARD / "index.html").write_text(html, encoding="utf-8")
+shutil.copy(SITE / "demo-api.js", DASHBOARD / "demo-api.js")
 for name in ("recorded.json", "live-recorded.json"):
-    shutil.copy(SITE / name, DOCS / "data" / name)
+    shutil.copy(SITE / name, DASHBOARD / "data" / name)
 print("built", DOCS)

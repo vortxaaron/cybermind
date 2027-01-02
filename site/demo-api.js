@@ -138,5 +138,7 @@
     window.syncBenchMode();
     document.getElementById('token').value = 'website-demo';   // not a credential
     document.getElementById('connect').click();
+    // Links such as dashboard/#benchmark open that tab.
+    document.querySelector(`.nav [data-tab="${CSS.escape(location.hash.slice(1))}"]`)?.click();
   });
 })();

@@ -4,11 +4,11 @@
 
 ## Website demo
 
-`docs/` holds a browser-only version of the dashboard for GitHub Pages. It replays outputs recorded from this Python app, plus one saved GPT-4.1-mini benchmark from December 29, 2026. It runs no model or server and needs no API key. Live runs require the local app below.
+`docs/` holds the public website for GitHub Pages: the project home page, and a browser-only version of the dashboard at `/dashboard/`. The dashboard replays outputs recorded from this Python app, plus one saved GPT-4.1-mini benchmark from December 29, 2026. It runs no model or server and needs no API key. Live runs require the local app below.
 
 To publish it, open the repository's **Settings → Pages**, choose **Deploy from a branch**, then select the `main` branch and the `/docs` folder.
 
-After changing `static/mcp_dashboard.html`, rebuild the site. Run the recorder too if the Python behavior changed:
+Edit the home page in `site/home/`, not in `docs/`, which is generated. After changing it or `static/mcp_dashboard.html`, rebuild the site. Run the recorder too if the Python behavior changed:
 
 ```bash
 python site/record.py
